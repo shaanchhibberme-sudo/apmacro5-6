@@ -56,6 +56,7 @@ button{touch-action:manipulation}
 <button role="tab" aria-selected="false" data-p="phil">Phillips curve lab</button>
 <button role="tab" aria-selected="false" data-p="gr">Graph practice</button>
 <button role="tab" aria-selected="false" data-p="pp">Phillips practice</button>
+<button role="tab" aria-selected="false" data-p="lf">Loanable funds</button>
 </nav>
 
 <section id="quiz" class="panel on">
@@ -134,6 +135,29 @@ button{touch-action:manipulation}
 </svg>
 <div id="hctl"></div>
 <div id="hfb" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="lf" class="panel">
+<h2>Loanable funds practice</h2>
+<p class="sub">Read the event, choose how each curve shifts and what happens to the real interest rate, then check. Dashed gray lines show the starting curves.</p>
+<div class="card">
+<p class="meta" id="lmeta"></p>
+<h2 id="lq"></h2>
+<svg viewBox="0 0 380 310" role="img" aria-label="Loanable funds market practice graph">
+<line x1="50" y1="270" x2="360" y2="270" stroke="currentColor" opacity=".5"/><line x1="50" y1="20" x2="50" y2="270" stroke="currentColor" opacity=".5"/>
+<text x="205" y="300" text-anchor="middle">Quantity of loanable funds</text>
+<text transform="translate(14 150) rotate(-90)" text-anchor="middle">Real interest rate</text>
+<line id="ld0" stroke="currentColor" opacity=".45" stroke-width="2" stroke-dasharray="5 4"/>
+<line id="ls0" stroke="currentColor" opacity=".45" stroke-width="2" stroke-dasharray="5 4"/>
+<line id="ld1" stroke-width="3" style="stroke:var(--a)"/>
+<line id="ls1" stroke-width="3" style="stroke:var(--b)"/>
+<text id="ldl">D</text><text id="lsl">S</text>
+<circle id="le0" r="5" fill="none" stroke="currentColor" opacity=".6"/>
+<circle id="le1" r="7" fill="#f1c232" stroke="#17233f" stroke-width="2"/>
+</svg>
+<div id="lctl"></div>
+<div id="lfb" aria-live="polite"></div>
 </div>
 </section>
 </main>
@@ -286,6 +310,35 @@ hl=true;const g=hs[hi],ok=hda===g[1]&&hdb===g[2];if(ok)hsc++;hanim(g[1]*1.5,g[2]
 fb.innerHTML=`<div class='exp'><b>${ok?'Correct.':'Not quite.'}</b> ${g[3]} ${ok?'':'The curves moved to the correct answer. '}Dashed gray lines are the starting curves.</div><p><button class='btn' id='hnext'>${hi+1<hs.length?'Next question':'See score'}</button></p>`;
 $('#hnext').onclick=()=>{hi++;hshow()};$('#hnext').focus()}
 hstart();
+/* loanable funds practice */
+const L=[['The federal government runs a larger budget deficit financed by borrowing.',1,0,'The government is a bigger borrower, so demand for loanable funds shifts right. This crowds out private investment.'],
+['Households decide to save more of their income.',0,1,'More saving increases the supply of loanable funds.'],
+['Firms expect higher profits and want to invest more in new equipment.',1,0,'Greater investment demand shifts demand for loanable funds right.'],
+['The government runs a budget surplus and pays down debt.',-1,0,'The government borrows less, so demand for loanable funds shifts left.'],
+['Households become less thrifty and save less.',0,-1,'Less saving decreases the supply of loanable funds.'],
+['Foreign savers lend more money to U.S. borrowers.',0,1,'Foreign lending adds to the supply of loanable funds in the U.S.'],
+['Congress passes a large infrastructure bill financed by selling Treasury bonds.',1,0,'New government borrowing shifts demand for loanable funds right.'],
+['A recession leads firms to cut back their investment plans.',-1,0,'Less desire to invest shifts demand for loanable funds left.'],
+['Foreign investors pull their funds out of U.S. banks.',0,-1,'Less foreign lending decreases the supply of loanable funds.'],
+['The government offers a tax credit for firms that buy new equipment.',1,0,'Higher after-tax returns raise investment demand, shifting demand for loanable funds right.'],
+['Consumers become pessimistic and save more for emergencies.',0,1,'More saving increases the supply of loanable funds.'],
+['The government cuts its budget deficit by reducing spending.',-1,0,'The government borrows less, so demand for loanable funds shifts left.']];
+let ls=[],li=0,lsc=0,lpd=null,lps=null,lpr=null,ll=false,lcd=0,lcs=0,ltw=0;
+gline('ld0',gD,0);gline('ls0',gS,0);$('#le0').setAttribute('cx',GX(50));$('#le0').setAttribute('cy',GY(50));$('#ldl').setAttribute('x',GX(10)+6);$('#ldl').setAttribute('y',GY(gD(10,0))-6);$('#lsl').setAttribute('x',GX(90)-14);$('#lsl').setAttribute('y',GY(gS(90,0))-6);
+function ldraw(sd,ss){lcd=sd;lcs=ss;gline('ld1',gD,sd);gline('ls1',gS,ss);const q=50+0.5*(sd+ss),p=90-0.8*q+0.8*sd,e=$('#le1');e.setAttribute('cx',GX(q));e.setAttribute('cy',GY(p))}
+function lanim(td,ts){cancelAnimationFrame(ltw);const d0=lcd,s0=lcs,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/300),z=k*(2-k);ldraw(d0+(td-d0)*z,s0+(ts-s0)*z);if(k<1)ltw=requestAnimationFrame(f)};ltw=requestAnimationFrame(f)}
+function lstart(){ls=shuffle(L.slice()).slice(0,8);li=0;lsc=0;lshow()}
+function lshow(){ll=false;lpd=lps=lpr=null;const ctl=$('#lctl');ctl.innerHTML='';$('#lfb').innerHTML='';cancelAnimationFrame(ltw);ldraw(0,0);
+if(li>=ls.length){$('#lmeta').textContent='';$('#lq').textContent='Finished';$('#lfb').innerHTML=`<p>You scored <b>${lsc} of ${ls.length}</b>.</p>`;const t=document.createElement('button');t.className='btn';t.textContent='Try again';t.onclick=lstart;ctl.appendChild(t);return}
+const g=ls[li];$('#lmeta').textContent=`Question ${li+1} of ${ls.length}. Score: ${lsc}`;$('#lq').textContent=g[0];
+const sh=[['Left',-1],['No shift',0],['Right',1]];
+[['Demand for loanable funds','d',sh],['Supply of loanable funds','s',sh],['Real interest rate','r',[['Falls',-1],['Rises',1]]]].forEach(([lab,k,opts])=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<b style='min-width:12rem'>${lab}</b>`;opts.forEach(([t,v])=>{const c=document.createElement('button');c.className='chip';c.textContent=t;c.setAttribute('aria-pressed','false');c.onclick=()=>{if(ll)return;if(k==='d')lpd=v;else if(k==='s')lps=v;else lpr=v;if(k!=='r')lanim((lpd||0)*15,(lps||0)*15);[...r.querySelectorAll('.chip')].forEach(x=>x.setAttribute('aria-pressed',x===c))};r.appendChild(c)});ctl.appendChild(r)});
+const ck=document.createElement('button');ck.className='btn';ck.textContent='Check answer';ck.onclick=lcheck;ctl.appendChild(ck)}
+function lcheck(){if(ll)return;const fb=$('#lfb');if(lpd===null||lps===null||lpr===null){fb.innerHTML=`<div class='exp'>Choose an option for all three rows first.</div>`;return}
+ll=true;const g=ls[li],sd=g[1]*15,ss=g[2]*15,q=50+0.5*(sd+ss),p=90-0.8*q+0.8*sd,rate=p>50?1:-1,ok=lpd===g[1]&&lps===g[2]&&lpr===rate;if(ok)lsc++;lanim(sd,ss);
+fb.innerHTML=`<div class='exp'><b>${ok?'Correct.':'Not quite.'}</b> ${g[3]} The real interest rate ${rate>0?'rises':'falls'} and the equilibrium quantity of loanable funds ${q>50?'increases':'decreases'}. ${ok?'':'The curves moved to the correct answer. '}Dashed gray lines are the starting curves.</div><p><button class='btn' id='lnext'>${li+1<ls.length?'Next question':'See score'}</button></p>`;
+$('#lnext').onclick=()=>{li++;lshow()};$('#lnext').focus()}
+lstart();
 const th=$("#theme"),isDark=()=>{const t=document.documentElement.dataset.theme;return t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches)},lab=()=>th.textContent=isDark()?"Light mode":"Dark mode";
 th.onclick=()=>{document.documentElement.dataset.theme=isDark()?"light":"dark";lab()};lab();
 const LINK="https://claude.ai/artifact/JBVVEnK2AnD9VoNZnPzFp9",sh=$("#share"),shm=$("#shmsg");
