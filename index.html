@@ -55,6 +55,7 @@ button{touch-action:manipulation}
 <button role="tab" aria-selected="false" data-p="cards">Flashcards</button>
 <button role="tab" aria-selected="false" data-p="phil">Phillips curve lab</button>
 <button role="tab" aria-selected="false" data-p="gr">Graph practice</button>
+<button role="tab" aria-selected="false" data-p="pp">Phillips practice</button>
 </nav>
 
 <section id="quiz" class="panel on">
@@ -111,6 +112,28 @@ button{touch-action:manipulation}
 </svg>
 <div id="gctl"></div>
 <div id="gfb" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="pp" class="panel">
+<h2>Phillips curve practice</h2>
+<p class="sub">Read the event, choose how each curve shifts, then check your answer. Dashed gray lines show the starting curves.</p>
+<div class="card">
+<p class="meta" id="hmeta"></p>
+<h2 id="hq"></h2>
+<svg viewBox="0 0 380 310" role="img" aria-label="Phillips curve practice graph">
+<line x1="40" y1="270" x2="360" y2="270" stroke="currentColor" opacity=".5"/><line x1="40" y1="20" x2="40" y2="270" stroke="currentColor" opacity=".5"/>
+<text x="200" y="300" text-anchor="middle">Unemployment rate (%)</text>
+<text transform="translate(12 150) rotate(-90)" text-anchor="middle">Inflation rate (%)</text>
+<line id="h0s" stroke="currentColor" opacity=".45" stroke-width="2" stroke-dasharray="5 4"/>
+<line id="h0l" stroke="currentColor" opacity=".45" stroke-width="2" stroke-dasharray="5 4"/>
+<line id="h1s" stroke-width="3" style="stroke:var(--a)"/>
+<line id="h1l" stroke-width="3" style="stroke:var(--b)"/>
+<text id="hsl">SRPC</text><text id="hll">LRPC</text>
+<circle id="he0" r="5" fill="none" stroke="currentColor" opacity=".6"/>
+</svg>
+<div id="hctl"></div>
+<div id="hfb" aria-live="polite"></div>
 </div>
 </section>
 </main>
@@ -233,6 +256,36 @@ ganim(sd,ss);
 fb.innerHTML=`<div class='exp'><b>${ok?'Correct.':'Not quite.'}</b> ${g[4]}<br>${m.who} ${p>50?m.up:m.dn} and the equilibrium quantity ${q>50?'increases':'decreases'}. ${ok?'':'The lines moved to the correct answer. '}Dashed gray lines are the starting position.</div><p><button class='btn' id='gnext'>${gi+1<gs.length?'Next question':'See score'}</button></p>`;
 $('#gnext').onclick=()=>{gi++;gshow()};$('#gnext').focus()}
 gstart();
+/* phillips practice */
+const H=[['A negative supply shock, such as a spike in oil prices, hits the economy.',1,0,'Higher costs shift the SRPC up/right: more inflation at every unemployment rate. The natural rate does not change, so the LRPC stays put.'],
+['A positive supply shock, such as cheaper energy, hits the economy.',-1,0,'Lower costs shift the SRPC down/left. The LRPC stays put.'],
+['A hurricane destroys productive capacity and raises production costs.',1,0,'This is a negative supply shock. The SRPC shifts up/right and the LRPC does not move.'],
+['Workers and firms start to expect higher inflation.',1,0,'Higher expected inflation shifts the SRPC up. The LRPC does not move.'],
+['Workers and firms start to expect lower inflation.',-1,0,'Lower expected inflation shifts the SRPC down. The LRPC does not move.'],
+['The central bank credibly commits to low inflation, and expectations of inflation fall.',-1,0,'Lower expected inflation shifts the SRPC down. The natural rate is unchanged.'],
+['The natural rate of unemployment rises because the skills of job seekers no longer match open jobs.',1,1,'The LRPC sits at the natural rate, so it moves right. The SRPC shifts right too.'],
+['The natural rate of unemployment falls because job-matching technology improves.',-1,-1,'The LRPC moves left, and the SRPC shifts left with it.'],
+['A new law makes unemployment benefits much more generous, so job seekers search longer.',1,1,'Longer searches raise the natural rate. The LRPC moves right and the SRPC shifts right.'],
+['Congress passes expansionary fiscal policy that raises aggregate demand.',0,0,'This is a movement along the SRPC to lower unemployment and higher inflation. Neither curve shifts in the short run.'],
+['The central bank raises interest rates and aggregate demand falls.',0,0,'This is a movement along the SRPC to higher unemployment and lower inflation. Neither curve shifts.'],
+['The government cuts spending and aggregate demand falls.',0,0,'This is a movement along the SRPC to higher unemployment and lower inflation. Neither curve shifts.']];
+const HX=v=>40+(v-2)/8*320,HY=v=>270-v/10*250,hP=(u,a)=>4+0.8*(5+a-u);
+let hs=[],hi=0,hsc=0,hda=null,hdb=null,hl=false,hca=0,hcb=0,htw=0;
+const h0s=$('#h0s'),h0l=$('#h0l');h0s.setAttribute('x1',HX(2.5));h0s.setAttribute('y1',HY(hP(2.5,0)));h0s.setAttribute('x2',HX(7.5));h0s.setAttribute('y2',HY(hP(7.5,0)));h0l.setAttribute('x1',HX(5));h0l.setAttribute('x2',HX(5));h0l.setAttribute('y1',20);h0l.setAttribute('y2',270);
+$('#hsl').setAttribute('x',HX(7.5)-34);$('#hsl').setAttribute('y',HY(hP(7.5,0))-8);$('#hll').setAttribute('x',HX(5)+6);$('#hll').setAttribute('y',30);$('#he0').setAttribute('cx',HX(5));$('#he0').setAttribute('cy',HY(4));
+function hdraw(a,b){hca=a;hcb=b;const s=$('#h1s'),l=$('#h1l');s.setAttribute('x1',HX(2.5));s.setAttribute('y1',HY(hP(2.5,a)));s.setAttribute('x2',HX(7.5));s.setAttribute('y2',HY(hP(7.5,a)));l.setAttribute('x1',HX(5+b));l.setAttribute('x2',HX(5+b));l.setAttribute('y1',20);l.setAttribute('y2',270)}
+function hanim(ta,tb){cancelAnimationFrame(htw);const a0=hca,b0=hcb,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/300),z=k*(2-k);hdraw(a0+(ta-a0)*z,b0+(tb-b0)*z);if(k<1)htw=requestAnimationFrame(f)};htw=requestAnimationFrame(f)}
+function hstart(){hs=shuffle(H.slice()).slice(0,8);hi=0;hsc=0;hshow()}
+function hshow(){hl=false;hda=hdb=null;const ctl=$('#hctl');ctl.innerHTML='';$('#hfb').innerHTML='';cancelAnimationFrame(htw);hdraw(0,0);
+if(hi>=hs.length){$('#hmeta').textContent='';$('#hq').textContent='Finished';$('#hfb').innerHTML=`<p>You scored <b>${hsc} of ${hs.length}</b>.</p>`;const t=document.createElement('button');t.className='btn';t.textContent='Try again';t.onclick=hstart;ctl.appendChild(t);return}
+const g=hs[hi];$('#hmeta').textContent=`Question ${hi+1} of ${hs.length}. Score: ${hsc}`;$('#hq').textContent=g[0];
+[['Short-run Phillips curve (SRPC)','a',['Down/left','No shift','Up/right']],['Long-run Phillips curve (LRPC)','b',['Left','No shift','Right']]].forEach(([lab,k,opts])=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<b style='min-width:12rem'>${lab}</b>`;opts.forEach((t,j)=>{const v=j-1,c=document.createElement('button');c.className='chip';c.textContent=t;c.setAttribute('aria-pressed','false');c.onclick=()=>{if(hl)return;if(k==='a')hda=v;else hdb=v;hanim((hda||0)*1.5,(hdb||0)*1.5);[...r.querySelectorAll('.chip')].forEach(x=>x.setAttribute('aria-pressed',x===c))};r.appendChild(c)});ctl.appendChild(r)});
+const ck=document.createElement('button');ck.className='btn';ck.textContent='Check answer';ck.onclick=hcheck;ctl.appendChild(ck)}
+function hcheck(){if(hl)return;const fb=$('#hfb');if(hda===null||hdb===null){fb.innerHTML=`<div class='exp'>Choose an option for both curves first.</div>`;return}
+hl=true;const g=hs[hi],ok=hda===g[1]&&hdb===g[2];if(ok)hsc++;hanim(g[1]*1.5,g[2]*1.5);
+fb.innerHTML=`<div class='exp'><b>${ok?'Correct.':'Not quite.'}</b> ${g[3]} ${ok?'':'The curves moved to the correct answer. '}Dashed gray lines are the starting curves.</div><p><button class='btn' id='hnext'>${hi+1<hs.length?'Next question':'See score'}</button></p>`;
+$('#hnext').onclick=()=>{hi++;hshow()};$('#hnext').focus()}
+hstart();
 const th=$("#theme"),isDark=()=>{const t=document.documentElement.dataset.theme;return t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches)},lab=()=>th.textContent=isDark()?"Light mode":"Dark mode";
 th.onclick=()=>{document.documentElement.dataset.theme=isDark()?"light":"dark";lab()};lab();
 const LINK="https://claude.ai/artifact/JBVVEnK2AnD9VoNZnPzFp9",sh=$("#share"),shm=$("#shmsg");
