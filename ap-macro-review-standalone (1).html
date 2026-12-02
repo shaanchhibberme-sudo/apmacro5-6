@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AP Macro Review: Units 5 & 6</title>
+<style>
+:root{--bg:#f7f5ef;--card:#fff;--ink:#17233f;--mute:#5b6580;--line:#d9d6ca;--a:#1b6f6a;--b:#c9461f;--hi:#f1c232;--ok:#1f7a3a;--bad:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10172a;--card:#19223b;--ink:#eef0f6;--mute:#a4adc6;--line:#2f3a5c;--a:#4cc3bb;--b:#ff8a63;--ok:#5fd18a;--bad:#ff8a80}}
+:root[data-theme="dark"]{--bg:#10172a;--card:#19223b;--ink:#eef0f6;--mute:#a4adc6;--line:#2f3a5c;--a:#4cc3bb;--b:#ff8a63;--ok:#5fd18a;--bad:#ff8a80}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font:700 2rem/1.15 Georgia,"Times New Roman",serif;margin:8px 0 4px}
+h2{font:700 1.25rem Georgia,serif;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 18px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;border-bottom:2px solid var(--line)}
+nav button{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:10px 14px;font:600 1rem inherit;color:var(--mute);cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--hi)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:9px 14px;font:600 .95rem inherit;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:5px 12px;font:600 .9rem inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:#17233f}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:18px}
+#fc{min-height:180px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;font-size:1.1rem;width:100%;font-family:inherit;color:var(--ink)}
+#fc .t{font:700 1.4rem Georgia,serif}
+#fc .u{font-size:.85rem;color:var(--mute);margin-top:10px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--a)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.exp{margin-top:10px;padding:10px 14px;border-left:4px solid var(--a);background:color-mix(in srgb,var(--a) 10%,var(--card))}
+.meta{color:var(--mute);font-size:.9rem}
+svg{width:100%;height:auto;max-width:520px;display:block;margin:0 auto 10px}
+svg text{fill:var(--ink);font:12px "Avenir Next",system-ui,sans-serif}
+.log{min-height:3.2em}
+.tools{float:right;margin-top:10px;display:flex;gap:6px}
+button{touch-action:manipulation}
+.chip{min-height:40px}
+@media(max-width:560px){main{padding:14px 12px 40px}h1{font-size:1.6rem}.tools{float:none;margin:0 0 6px}nav button{flex:1;padding:12px 6px;font-size:.92rem}.btn{min-height:44px;flex:1 1 auto}.opt{padding:14px}.chip{min-height:44px}#fc{min-height:150px}}
+</style>
+<style>#share{display:none}</style></head>
+<body>
+<main>
+<div class="tools"><button class="chip" id="share">Share</button><button class="chip" id="theme" aria-label="Switch light or dark mode">Dark mode</button></div>
+<h1>AP Macroeconomics Review</h1>
+<p class="sub">Unit 5: Long-run consequences of stabilization policies. Unit 6: Open economy.</p>
+<p class="meta" id="shmsg" hidden></p>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-p="quiz">Quiz</button>
+<button role="tab" aria-selected="false" data-p="cards">Flashcards</button>
+<button role="tab" aria-selected="false" data-p="phil">Phillips curve lab</button>
+</nav>
+
+<section id="quiz" class="panel on">
+<div class="row" id="qfilter"></div>
+<div class="card" id="qbox"></div>
+</section>
+
+<section id="cards" class="panel">
+<div class="row" id="cfilter"></div>
+<button class="card" id="fc" aria-live="polite"></button>
+<div class="row" style="margin-top:12px">
+<button class="btn alt" id="prev">Previous</button><button class="btn" id="next">Next card</button><button class="btn alt" id="shuf">Shuffle</button><span class="meta" id="cnt"></span>
+</div>
+<p class="meta">Tap the card to flip it.</p>
+</section>
+
+<section id="phil" class="panel">
+<h2>Short-run and long-run Phillips curves</h2>
+<p class="sub">Push the economy around, then let it adjust. Watch what happens to the SRPC.</p>
+<svg viewBox="0 0 380 310" role="img" aria-label="Phillips curve graph with movable point">
+<line x1="40" y1="270" x2="360" y2="270" stroke="currentColor" opacity=".5"/><line x1="40" y1="20" x2="40" y2="270" stroke="currentColor" opacity=".5"/>
+<text x="200" y="300" text-anchor="middle">Unemployment rate (%)</text>
+<text transform="translate(12 150) rotate(-90)" text-anchor="middle">Inflation rate (%)</text>
+<line id="lr" stroke="#c9461f" stroke-width="3"/><text id="lrt" fill="#c9461f" style="fill:var(--b)">LRPC</text>
+<line id="sr" stroke="#1b6f6a" stroke-width="3" style="stroke:var(--a)"/><text id="srt" style="fill:var(--a)">SRPC</text>
+<circle id="pt" r="8" fill="#f1c232" stroke="#17233f" stroke-width="2"/>
+</svg>
+<div class="row">
+<button class="btn" data-m="exp">Expansionary policy</button>
+<button class="btn" data-m="con">Contractionary policy</button>
+<button class="btn alt" data-m="lr">Let it adjust (long run)</button>
+<button class="btn alt" data-m="rs">Reset</button>
+</div>
+<div class="card log" id="plog" aria-live="polite"></div>
+</section>
+</main>
+<script>
+const Q=[
+[5,"The long-run Phillips curve is",["Downward sloping","Vertical at the natural rate of unemployment","Horizontal at the inflation target","Upward sloping"],1,"In the long run there is no tradeoff. Unemployment returns to the natural rate whatever the inflation rate."],
+[5,"Expansionary policy moves the economy up the SRPC. In the long run, what shifts the SRPC?",["Expected inflation rises, shifting it up","Expected inflation falls, shifting it down","The natural rate falls","Nothing shifts"],0,"Workers and firms adjust expectations to the higher inflation, so the SRPC shifts up and unemployment returns to the natural rate."],
+[5,"A negative supply shock (higher input costs) shifts the SRPC",["Down and left","Up and right","Along the curve only","It has no effect"],1,"Higher costs raise inflation and unemployment at the same time (stagflation), shifting the SRPC up/right."],
+[5,"According to the quantity theory of money (MV = PQ), with V and Q constant, a 5% rise in the money supply leads to",["5% rise in real output","5% rise in the price level","5% fall in velocity","No change in prices"],1,"If V and real output Q are fixed, P rises in proportion to M."],
+[5,"Large government deficits financed by borrowing cause what in the loanable funds market?",["Supply of loanable funds rises","Demand for loanable funds rises, raising the real interest rate","Demand falls","No effect"],1,"The government is a new borrower. Demand for loanable funds shifts right, raising the interest rate and crowding out private investment."],
+[5,"Which would shift the PPC outward and the LRAS right?",["Rise in the money supply","Increase in physical or human capital","Cut in the discount rate","Higher expected inflation"],1,"Long-run growth comes from more resources, better technology, and more productivity. Monetary changes are short-run."],
+[5,"Supply-side policies that cut marginal tax rates aim to",["Shift AD left","Increase incentives to work and invest, shifting LRAS right","Raise the natural rate","Reduce the deficit immediately"],1,"Supply-side policy targets long-run aggregate supply through incentives."],
+[6,"The U.S. interest rate rises relative to other countries. The dollar will",["Depreciate","Appreciate","Stay the same","Become fixed"],1,"Foreign financial capital flows in, demand for dollars rises, and the dollar appreciates."],
+[6,"When the dollar appreciates, U.S. net exports",["Rise","Fall","Stay the same","Double"],1,"U.S. exports become more expensive abroad and imports become cheaper, so net exports fall."],
+[6,"A deficit in the current account must be offset by",["A deficit in the financial account","A surplus in the financial account","A deficit in the capital account","Nothing; they are unrelated"],1,"The balance of payments sums to zero. A current account deficit means net capital inflow, a financial account surplus."],
+[6,"Americans suddenly prefer imported goods. In the foreign exchange market for dollars,",["Demand shifts right","Supply shifts right, so the dollar depreciates","Supply shifts left","Demand shifts left and supply shifts right"],1,"Buying imports means supplying dollars to get foreign currency. Supply of dollars rises and the dollar depreciates."],
+[6,"Contractionary monetary policy in the U.S. (higher interest rates) will most likely cause",["Dollar depreciation and higher net exports","Dollar appreciation and lower net exports","Dollar depreciation and lower net exports","Dollar appreciation and higher net exports"],1,"Higher U.S. rates attract capital, so the dollar appreciates and net exports fall. That reinforces the contraction."],
+[6,"If the euro depreciates against the dollar, then the dollar has",["Depreciated","Appreciated","Stayed the same","Become worth less"],1,"The two move in opposite directions. A weaker euro means a stronger dollar."],
+[5,"Which event shifts the SRPC down?",["A fall in expected inflation","A rise in input costs","Expansionary fiscal policy","A rise in the natural rate of unemployment"],0,"Lower expected inflation (or a favorable supply shock) lowers inflation at every unemployment rate, shifting the SRPC down."],
+[5,"If the natural rate of unemployment rises, the LRPC",["Shifts right","Shifts left","Does not move","Becomes horizontal"],0,"The LRPC is vertical at the natural rate, so a higher natural rate moves it right."],
+[5,"Which is an example of crowding out?",["Government borrowing raises interest rates and reduces private investment","A tax cut raises consumer spending","The central bank buys bonds","Imports replace domestic production"],0,"Deficit borrowing raises demand for loanable funds, which raises the real interest rate and reduces private investment."],
+[5,"The national debt is",["The accumulated total of past deficits, net of surpluses","The deficit in a single year","Total government spending in a year","Taxes minus transfer payments"],0,"Deficits are a yearly flow. Debt is the stock built up from past deficits."],
+[5,"More investment in human capital (education and training) will",["Shift LRAS right and the PPC outward","Shift AD left only","Permanently raise the natural rate of unemployment","Reduce potential output"],0,"Better-skilled workers raise productivity and potential output, which is long-run growth."],
+[5,"In the long run, an increase in the money supply will",["Raise the price level but not real output","Permanently raise real output","Permanently lower the real interest rate","Raise the natural rate of unemployment"],0,"Money is neutral in the long run. It changes nominal variables like the price level, not real ones."],
+[5,"Money supply grows 6%, velocity is constant, and real output grows 2%. The price level rises by about",["4%","8%","6%","2%"],0,"From MV = PQ: %change in P = %change in M + %change in V - %change in Q = 6 + 0 - 2 = 4%."],
+[5,"Stagflation is shown in the AD-AS model as",["A leftward shift of SRAS","A rightward shift of AD","A leftward shift of AD","A rightward shift of LRAS"],0,"A leftward SRAS shift raises the price level and lowers output, so inflation and unemployment rise together."],
+[6,"A fall in foreign demand for U.S. exports will",["Decrease demand for dollars, depreciating the dollar","Increase demand for dollars, appreciating the dollar","Increase supply of dollars, depreciating the dollar","Leave the exchange rate unchanged"],0,"Foreigners need fewer dollars to buy U.S. goods, so demand for dollars falls and the dollar depreciates."],
+[6,"Foreign investors want to buy more U.S. assets. The dollar will",["Appreciate, because demand for dollars rises","Depreciate, because supply of dollars rises","Appreciate, because supply of dollars falls","Stay the same"],0,"Buying U.S. assets requires dollars, which raises demand for dollars and appreciates the dollar."],
+[6,"Which is recorded in the current account?",["Purchase of foreign stocks","Export of goods","Foreign direct investment","Purchase of a foreign bond"],1,"The current account covers trade in goods and services, income, and transfers. Asset purchases go in the financial account."],
+[6,"Which is recorded in the financial account?",["Export of cars","Foreign purchase of U.S. Treasury bonds","Income earned from working abroad","Import of oil"],1,"The financial account records cross-border purchases of financial and real assets."],
+[6,"If the dollar depreciates, which is most likely?",["Imports become cheaper","U.S. goods become cheaper for foreigners","Net exports fall","Foreign tourists find the U.S. more expensive"],1,"A weaker dollar makes U.S. exports cheaper abroad and imports more expensive, so net exports rise."],
+[6,"A large deficit raises U.S. interest rates. The likely effect on the dollar and net exports is",["Dollar appreciates, net exports fall","Dollar depreciates, net exports rise","Dollar appreciates, net exports rise","Dollar depreciates, net exports fall"],0,"Higher rates attract foreign capital, appreciating the dollar. A stronger dollar reduces net exports."],
+[6,"U.S. demand for Mexican goods rises. In the market for pesos,",["Demand for pesos rises and the peso appreciates","Supply of pesos rises and the peso depreciates","Demand for pesos falls and the peso depreciates","Nothing changes"],0,"To buy Mexican goods, Americans must obtain pesos. Demand for pesos rises, appreciating the peso."],
+[6,"A U.S. firm builds a factory in Germany. The balance of payments records this as",["A negative entry in the financial account (capital outflow)","A current account export","A positive entry in the financial account (capital inflow)","A current account import"],0,"Foreign direct investment abroad is a capital outflow, recorded in the financial account."]
+];
+const C=[
+[5,"Phillips curve","Shows the short-run inverse tradeoff between inflation and unemployment."],
+[5,"Natural rate of unemployment","Frictional + structural unemployment. Where the LRPC is vertical."],
+[5,"Stagflation","High inflation and high unemployment together, from a negative supply shock. SRPC shifts up."],
+[5,"Quantity theory of money","MV = PQ. With constant V and Q, money growth leads to inflation."],
+[5,"Crowding out","Government borrowing raises the real interest rate and reduces private investment."],
+[5,"Loanable funds market","Real interest rate on the y-axis. Savers supply funds, borrowers demand them."],
+[5,"Supply-side policy","Policy to shift LRAS right through lower taxes on work and investment or deregulation."],
+[5,"Economic growth","Rise in potential output, shown by PPC shifting out or LRAS shifting right."],
+[5,"Public debt vs. deficit","A deficit is the yearly shortfall. Debt is the accumulated total of past deficits."],
+[6,"Balance of payments","Current account + financial (capital) account = 0."],
+[6,"Current account","Net exports of goods and services, net income, and transfers."],
+[6,"Financial account","Net purchases of assets across borders. A surplus means net capital inflow."],
+[6,"Appreciation","Currency buys more foreign currency. Exports fall, imports rise."],
+[6,"Depreciation","Currency buys less foreign currency. Exports rise, imports fall."],
+[6,"Foreign exchange market","Demand and supply of a currency. Price is the exchange rate."],
+[6,"Net capital outflow","Link between loanable funds and FX. Higher domestic rates lead to less outflow and a stronger currency."]
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$("nav button").forEach(b=>b.onclick=()=>{$$("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));$$(".panel").forEach(p=>p.classList.toggle("on",p.id===b.dataset.p))});
+function filt(el,cb,init){let v="all";const L=[["all","Units 5 & 6"],["5","Unit 5"],["6","Unit 6"]];L.forEach(([k,t])=>{const c=document.createElement("button");c.className="chip";c.textContent=t;c.setAttribute("aria-pressed",k==="all");c.onclick=()=>{v=k;[...el.children].forEach(x=>x.setAttribute("aria-pressed",x===c));cb(v)};el.appendChild(c)})}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* quiz */
+let qs=[],qi=0,sc=0;
+const N=10;function qstart(u){qs=shuffle(Q.filter(q=>u==="all"||q[0]==u)).slice(0,N);qi=0;sc=0;qshow()}
+function qshow(){const b=$("#qbox");if(qi>=qs.length){b.innerHTML=`<h2>Finished</h2><p>You scored <b>${sc} of ${qs.length}</b>.</p><button class="btn" id="again">Try again</button>`;$("#again").onclick=()=>qstart(curU);return}
+const q=qs[qi];b.innerHTML=`<p class="meta">Question ${qi+1} of ${qs.length} (Unit ${q[0]}). Score: ${sc}</p><h2>${q[1]}</h2>`;
+q[2].map((t,i)=>[t,i]).sort(()=>Math.random()-.5).forEach(([t,i])=>{const o=document.createElement("button");o.className="opt";o.textContent=t;o.onclick=()=>{$$(".opt").forEach(x=>x.disabled=true);const ok=i===q[3];if(ok)sc++;o.classList.add(ok?"right":"wrong");if(!ok)$$(".opt").find(x=>x.textContent===q[2][q[3]]).classList.add("right");b.insertAdjacentHTML("beforeend",`<div class="exp"><b>${ok?"Correct.":"Not quite."}</b> ${q[4]}</div><p><button class="btn" id="nq">${qi+1<qs.length?"Next question":"See score"}</button></p>`);$("#nq").onclick=()=>{qi++;qshow()};$("#nq").focus()};b.appendChild(o)})}
+let curU="all";filt($("#qfilter"),u=>{curU=u;qstart(u)});qstart("all");
+/* cards */
+let cs=[...C],ci=0,side=0;
+function cshow(){const c=cs[ci];$("#fc").innerHTML=side?`<div>${c[2]}</div><div class="u">Unit ${c[0]}</div>`:`<div class="t">${c[1]}</div><div class="u">Unit ${c[0]}. Tap to flip.</div>`;$("#cnt").textContent=`${ci+1} / ${cs.length}`}
+$("#fc").onclick=()=>{side=1-side;cshow()};
+$("#next").onclick=()=>{ci=(ci+1)%cs.length;side=0;cshow()};
+$("#prev").onclick=()=>{ci=(ci-1+cs.length)%cs.length;side=0;cshow()};
+$("#shuf").onclick=()=>{shuffle(cs);ci=0;side=0;cshow()};
+filt($("#cfilter"),u=>{cs=C.filter(c=>u==="all"||c[0]==u);ci=0;side=0;cshow()});cshow();
+/* phillips */
+let u=5,e=2;
+const X=v=>40+(v-2)/8*320,Y=v=>270-v/10*250,pi=(uu)=>Math.max(0,e+0.8*(5-uu));
+function pdraw(msg){const s=$("#sr"),l=$("#lr");l.setAttribute("x1",X(5));l.setAttribute("x2",X(5));l.setAttribute("y1",20);l.setAttribute("y2",270);$("#lrt").setAttribute("x",X(5)+6);$("#lrt").setAttribute("y",30);
+s.setAttribute("x1",X(2));s.setAttribute("y1",Y(pi(2)));s.setAttribute("x2",X(8));s.setAttribute("y2",Y(pi(8)));$("#srt").setAttribute("x",X(8)-34);$("#srt").setAttribute("y",Y(pi(8))-8);
+$("#pt").setAttribute("cx",X(u));$("#pt").setAttribute("cy",Y(pi(u)));
+$("#plog").innerHTML=`<b>Unemployment ${u.toFixed(0)}%, inflation ${pi(u).toFixed(1)}%, expected inflation ${e.toFixed(0)}%.</b><br>${msg}`}
+$$("[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;let t;
+if(m==="exp"){u=Math.max(2,u-1);t="Expansionary policy raises AD. Output rises, unemployment falls below the natural rate, and inflation rises. Movement <i>along</i> the SRPC."}
+else if(m==="con"){u=Math.min(8,u+1);t="Contractionary policy lowers AD. Unemployment rises above the natural rate and inflation falls. Movement <i>along</i> the SRPC."}
+else if(m==="lr"){if(u<5){e=Math.min(8,e+1);t="Expected inflation rises, so the SRPC shifts <b>up</b>. Unemployment returns to the natural rate at higher inflation. No lasting tradeoff."}else if(u>5){e=Math.max(0,e-1);t="Expected inflation falls, so the SRPC shifts <b>down</b>. Unemployment returns to the natural rate at lower inflation."}else t="Already at long-run equilibrium. Try a policy first.";u=5}
+else{u=5;e=2;t="Back to long-run equilibrium."}
+pdraw(t)});
+pdraw("Start at long-run equilibrium. Try a policy.");
+const th=$("#theme"),isDark=()=>{const t=document.documentElement.dataset.theme;return t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches)},lab=()=>th.textContent=isDark()?"Light mode":"Dark mode";
+th.onclick=()=>{document.documentElement.dataset.theme=isDark()?"light":"dark";lab()};lab();
+const LINK="https://claude.ai/artifact/JBVVEnK2AnD9VoNZnPzFp9",sh=$("#share"),shm=$("#shmsg");
+sh.onclick=async()=>{shm.hidden=true;try{if(navigator.share){await navigator.share({title:document.title,url:LINK});return}}catch(e){if(e&&e.name==="AbortError")return}
+try{await navigator.clipboard.writeText(LINK);sh.textContent="Link copied";setTimeout(()=>sh.textContent="Share",2000)}catch(e){shm.hidden=false;shm.textContent="Copy this link to share: "+LINK}};
+</script>
+</body>
+</html>
