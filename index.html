@@ -214,20 +214,23 @@ const GM={LF:{x:'Quantity of loanable funds',y:'Real interest rate',d:'Demand fo
 let gs=[],gi=0,gsc=0,pd=null,ps=null,gl=false;
 const GX=q=>50+q*3,GY=p=>270-p*2.4,gD=(q,s)=>90-0.8*(q-s),gS=(q,s)=>10+0.8*(q-s);
 function gline(id,f,s){const e=$('#'+id);e.setAttribute('x1',GX(10));e.setAttribute('y1',GY(f(10,s)));e.setAttribute('x2',GX(90));e.setAttribute('y2',GY(f(90,s)))}
+let gcd=0,gcs=0,gtw=0;
+function gdraw(sd,ss){gcd=sd;gcs=ss;gline('d1',gD,sd);gline('s1',gS,ss);const q=50+0.5*(sd+ss),p=90-0.8*q+0.8*sd,e=$('#e1');e.setAttribute('cx',GX(q));e.setAttribute('cy',GY(p));['d1','s1','e1'].forEach(i=>$('#'+i).removeAttribute('visibility'))}
+function ganim(td,ts){cancelAnimationFrame(gtw);const d0=gcd,s0=gcs,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/300),z=k*(2-k);gdraw(d0+(td-d0)*z,s0+(ts-s0)*z);if(k<1)gtw=requestAnimationFrame(f)};gtw=requestAnimationFrame(f)}
 function gstart(){gs=shuffle(G.slice()).slice(0,8);gi=0;gsc=0;gshow()}
 function gshow(){gl=false;pd=ps=null;const ctl=$('#gctl');ctl.innerHTML='';$('#gfb').innerHTML='';
-['d1','s1','e1'].forEach(i=>$('#'+i).setAttribute('visibility','hidden'));
+cancelAnimationFrame(gtw);gdraw(0,0);
 gline('d0',gD,0);gline('s0',gS,0);const e0=$('#e0');e0.setAttribute('cx',GX(50));e0.setAttribute('cy',GY(50));
 $('#dl').setAttribute('x',GX(10)+6);$('#dl').setAttribute('y',GY(gD(10,0))-6);$('#sl').setAttribute('x',GX(90)-14);$('#sl').setAttribute('y',GY(gS(90,0))-6);
 if(gi>=gs.length){$('#gmeta').textContent='';$('#gq').textContent='Finished';$('#gfb').innerHTML=`<p>You scored <b>${gsc} of ${gs.length}</b>.</p>`;const a=document.createElement('button');a.className='btn';a.textContent='Try again';a.onclick=gstart;ctl.appendChild(a);return}
 const g=gs[gi],m=GM[g[0]];$('#gmeta').textContent=`Question ${gi+1} of ${gs.length}. Score: ${gsc}`;$('#gq').textContent=g[1];$('#gxl').textContent=m.x;$('#gyl').textContent=m.y;
-[[m.d,'d'],[m.s,'s']].forEach(([lab,k])=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<b style='min-width:12rem'>${lab}</b>`;[['Left',-1],['No shift',0],['Right',1]].forEach(([t,v])=>{const c=document.createElement('button');c.className='chip';c.textContent=t;c.setAttribute('aria-pressed','false');c.onclick=()=>{if(gl)return;if(k==='d')pd=v;else ps=v;[...r.querySelectorAll('.chip')].forEach(x=>x.setAttribute('aria-pressed',x===c))};r.appendChild(c)});ctl.appendChild(r)});
+[[m.d,'d'],[m.s,'s']].forEach(([lab,k])=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<b style='min-width:12rem'>${lab}</b>`;[['Left',-1],['No shift',0],['Right',1]].forEach(([t,v])=>{const c=document.createElement('button');c.className='chip';c.textContent=t;c.setAttribute('aria-pressed','false');c.onclick=()=>{if(gl)return;if(k==='d')pd=v;else ps=v;ganim((pd||0)*15,(ps||0)*15);[...r.querySelectorAll('.chip')].forEach(x=>x.setAttribute('aria-pressed',x===c))};r.appendChild(c)});ctl.appendChild(r)});
 const ck=document.createElement('button');ck.className='btn';ck.textContent='Check answer';ck.onclick=gcheck;ctl.appendChild(ck)}
 function gcheck(){if(gl)return;const fb=$('#gfb');if(pd===null||ps===null){fb.innerHTML=`<div class='exp'>Choose a shift for both curves first.</div>`;return}
 gl=true;const g=gs[gi],m=GM[g[0]],sd=g[2]*15,ss=g[3]*15,ok=pd===g[2]&&ps===g[3];if(ok)gsc++;
 const q=50+0.5*(sd+ss),p=90-0.8*q+0.8*sd;
-gline('d1',gD,sd);gline('s1',gS,ss);const e1=$('#e1');e1.setAttribute('cx',GX(q));e1.setAttribute('cy',GY(p));['d1','s1','e1'].forEach(i=>$('#'+i).removeAttribute('visibility'));
-fb.innerHTML=`<div class='exp'><b>${ok?'Correct.':'Not quite.'}</b> ${g[4]}<br>${m.who} ${p>50?m.up:m.dn} and the equilibrium quantity ${q>50?'increases':'decreases'}. The colored lines show the correct answer. Dashed gray lines are the starting position.</div><p><button class='btn' id='gnext'>${gi+1<gs.length?'Next question':'See score'}</button></p>`;
+ganim(sd,ss);
+fb.innerHTML=`<div class='exp'><b>${ok?'Correct.':'Not quite.'}</b> ${g[4]}<br>${m.who} ${p>50?m.up:m.dn} and the equilibrium quantity ${q>50?'increases':'decreases'}. ${ok?'':'The lines moved to the correct answer. '}Dashed gray lines are the starting position.</div><p><button class='btn' id='gnext'>${gi+1<gs.length?'Next question':'See score'}</button></p>`;
 $('#gnext').onclick=()=>{gi++;gshow()};$('#gnext').focus()}
 gstart();
 const th=$("#theme"),isDark=()=>{const t=document.documentElement.dataset.theme;return t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches)},lab=()=>th.textContent=isDark()?"Light mode":"Dark mode";
