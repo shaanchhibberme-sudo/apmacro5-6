@@ -68,9 +68,9 @@ button{touch-action:manipulation}
 <div class="row" id="cfilter"></div>
 <button class="card" id="fc" aria-live="polite"></button>
 <div class="row" style="margin-top:12px">
-<button class="btn alt" id="prev">Previous</button><button class="btn" id="next">Next card</button><button class="btn alt" id="shuf">Shuffle</button><span class="meta" id="cnt"></span>
+<button class="btn alt" id="prev">Previous</button><button class="btn" id="next">Next card</button><button class="btn alt" id="shuf">Shuffle</button><button class="btn alt" id="star">☆ Star</button><span class="meta" id="cnt"></span>
 </div>
-<p class="meta">Tap the card to flip it.</p>
+<p class="meta">Tap the card or press the spacebar to flip it. Starred cards are saved on this device.</p>
 </section>
 
 <section id="phil" class="panel">
@@ -223,13 +223,21 @@ const q=qs[qi];b.innerHTML=`<p class="meta">Question ${qi+1} of ${qs.length} (Un
 q[2].map((t,i)=>[t,i]).sort(()=>Math.random()-.5).forEach(([t,i])=>{const o=document.createElement("button");o.className="opt";o.textContent=t;o.onclick=()=>{$$(".opt").forEach(x=>x.disabled=true);const ok=i===q[3];if(ok)sc++;o.classList.add(ok?"right":"wrong");if(!ok)$$(".opt").find(x=>x.textContent===q[2][q[3]]).classList.add("right");b.insertAdjacentHTML("beforeend",`<div class="exp"><b>${ok?"Correct.":"Not quite."}</b> ${q[4]}</div><p><button class="btn" id="nq">${qi+1<qs.length?"Next question":"See score"}</button></p>`);$("#nq").onclick=()=>{qi++;qshow()};$("#nq").focus()};b.appendChild(o)})}
 let curU="all";filt($("#qfilter"),u=>{curU=u;qstart(u)});qstart("all");
 /* cards */
-let cs=[...C],ci=0,side=0;
-function cshow(){const c=cs[ci];$("#fc").innerHTML=side?`<div>${c[2]}</div><div class="u">Unit ${c[0]}</div>`:`<div class="t">${c[1]}</div><div class="u">Unit ${c[0]}. Tap to flip.</div>`;$("#cnt").textContent=`${ci+1} / ${cs.length}`}
+let cs=[...C],ci=0,side=0,cu='all',sto=false;
+let stars=new Set();try{stars=new Set(JSON.parse(localStorage.getItem('apmacro-stars')||'[]'))}catch(e){}
+const saveStars=()=>{try{localStorage.setItem('apmacro-stars',JSON.stringify([...stars]))}catch(e){}};
+function crebuild(){cs=C.filter(c=>(cu==='all'||c[0]==cu)&&(!sto||stars.has(c[1])));ci=0;side=0;cshow()}
+function cshow(){if(!cs.length){$("#fc").innerHTML='<div>No starred cards yet. Star a card to study it here.</div>';$("#cnt").textContent='0 / 0';$("#star").textContent='☆ Star';return}const c=cs[ci];$("#star").textContent=stars.has(c[1])?'★ Starred':'☆ Star';$("#fc").innerHTML=side?`<div>${c[2]}</div><div class="u">Unit ${c[0]}</div>`:`<div class="t">${c[1]}</div><div class="u">Unit ${c[0]}. Tap to flip.</div>`;$("#cnt").textContent=`${ci+1} / ${cs.length}`}
 $("#fc").onclick=()=>{side=1-side;cshow()};
-$("#next").onclick=()=>{ci=(ci+1)%cs.length;side=0;cshow()};
-$("#prev").onclick=()=>{ci=(ci-1+cs.length)%cs.length;side=0;cshow()};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&$('#cards').classList.contains('on')){e.preventDefault();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();if(!e.repeat){side=1-side;cshow()}}});
+document.addEventListener('keyup',e=>{if(e.code==='Space'&&$('#cards').classList.contains('on'))e.preventDefault()});
+$("#next").onclick=()=>{if(!cs.length)return;ci=(ci+1)%cs.length;side=0;cshow()};
+$("#prev").onclick=()=>{if(!cs.length)return;ci=(ci-1+cs.length)%cs.length;side=0;cshow()};
 $("#shuf").onclick=()=>{shuffle(cs);ci=0;side=0;cshow()};
-filt($("#cfilter"),u=>{cs=C.filter(c=>u==="all"||c[0]==u);ci=0;side=0;cshow()});cshow();
+filt($("#cfilter"),u=>{cu=u;crebuild()});
+const stb=document.createElement('button'),stw=document.createElement('span');stb.className='chip';stb.textContent='★ Starred only';stb.setAttribute('aria-pressed','false');stb.onclick=()=>{sto=!sto;stb.setAttribute('aria-pressed',String(sto));crebuild()};stw.appendChild(stb);$("#cfilter").appendChild(stw);
+$("#star").onclick=()=>{if(!cs.length)return;const k=cs[ci][1];if(stars.has(k))stars.delete(k);else stars.add(k);saveStars();if(sto&&!stars.has(k)){const keep=ci;crebuild();ci=Math.min(keep,Math.max(cs.length-1,0));cshow()}else cshow()};
+cshow();
 /* phillips */
 let u=5,e=2;
 const X=v=>40+(v-2)/8*320,Y=v=>270-v/10*250,pi=(uu)=>Math.max(0,e+0.8*(5-uu));
