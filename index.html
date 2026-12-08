@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AP Macro Review: Units 5 & 6</title>
+<title>AP Macro Review: All Units</title>
 <style>
 :root{--bg:#f7f5ef;--card:#fff;--ink:#17233f;--mute:#5b6580;--line:#d9d6ca;--a:#1b6f6a;--b:#c9461f;--hi:#f1c232;--ok:#1f7a3a;--bad:#b3261e;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -48,7 +48,7 @@ button{touch-action:manipulation}
 <main>
 <div class="tools"><button class="chip" id="share">Share</button><button class="chip" id="theme" aria-label="Switch light or dark mode">Dark mode</button></div>
 <h1>AP Macroeconomics Review</h1>
-<p class="sub">Unit 5: Long-run consequences of stabilization policies. Unit 6: Open economy.</p>
+<p class="sub">Units 1 to 6: basic concepts, indicators, AD-AS, money and banking, stabilization policy, and the open economy.</p>
 <p class="meta" id="shmsg" hidden></p>
 <nav role="tablist">
 <button role="tab" aria-selected="true" data-p="quiz">Quiz</button>
@@ -57,6 +57,9 @@ button{touch-action:manipulation}
 <button role="tab" aria-selected="false" data-p="gr">Graph practice</button>
 <button role="tab" aria-selected="false" data-p="pp">Phillips practice</button>
 <button role="tab" aria-selected="false" data-p="lf">Loanable funds</button>
+<button role="tab" aria-selected="false" data-p="ad">AD-AS practice</button>
+<button role="tab" aria-selected="false" data-p="zp">PPC practice</button>
+<button role="tab" aria-selected="false" data-p="mm">Money market</button>
 </nav>
 
 <section id="quiz" class="panel on">
@@ -160,6 +163,74 @@ button{touch-action:manipulation}
 <div id="lfb" aria-live="polite"></div>
 </div>
 </section>
+
+<section id="ad" class="panel">
+<h2>AD-AS practice</h2>
+<p class="sub">Read the event, choose how each curve shifts, then check. Dashed gray lines show the starting curves, with the economy at full employment.</p>
+<div class="card">
+<p class="meta" id="amta"></p>
+<h2 id="aq"></h2>
+<svg viewBox="0 0 380 310" role="img" aria-label="AD-AS practice graph">
+<line x1="50" y1="270" x2="360" y2="270" stroke="currentColor" opacity=".5"/><line x1="50" y1="20" x2="50" y2="270" stroke="currentColor" opacity=".5"/>
+<text x="205" y="300" text-anchor="middle">Real GDP</text>
+<text transform="translate(14 150) rotate(-90)" text-anchor="middle">Price level</text>
+<line id="ad0" stroke="currentColor" opacity=".45" stroke-width="2" stroke-dasharray="5 4"/>
+<line id="as0" stroke="currentColor" opacity=".45" stroke-width="2" stroke-dasharray="5 4"/>
+<line id="al0" stroke="currentColor" opacity=".45" stroke-width="2" stroke-dasharray="5 4"/>
+<line id="ad1" stroke-width="3" style="stroke:var(--a)"/>
+<line id="as1" stroke-width="3" style="stroke:var(--b)"/>
+<line id="al1" stroke-width="3" style="stroke:var(--ok)"/>
+<text id="adl">AD</text><text id="asl">SRAS</text><text id="all">LRAS</text>
+<circle id="ae0" r="5" fill="none" stroke="currentColor" opacity=".6"/>
+<circle id="ae1" r="7" fill="#f1c232" stroke="#17233f" stroke-width="2"/>
+</svg>
+<div id="actl"></div>
+<div id="afb" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="zp" class="panel">
+<h2>PPC practice</h2>
+<p class="sub">Read the event, choose what happens to the PPC and where the economy ends up, then check. Dashed gray shows the starting PPC and point.</p>
+<div class="card">
+<p class="meta" id="zmeta"></p>
+<h2 id="zq"></h2>
+<svg viewBox="0 0 380 310" role="img" aria-label="Production possibilities curve practice graph">
+<line x1="50" y1="270" x2="360" y2="270" stroke="currentColor" opacity=".5"/><line x1="50" y1="20" x2="50" y2="270" stroke="currentColor" opacity=".5"/>
+<text x="205" y="300" text-anchor="middle">Consumer goods</text>
+<text transform="translate(14 150) rotate(-90)" text-anchor="middle">Capital goods</text>
+<path id="z0" fill="none" stroke="currentColor" opacity=".45" stroke-width="2" stroke-dasharray="5 4"/>
+<path id="z1" fill="none" stroke-width="3" style="stroke:var(--a)"/>
+<circle id="ze0" r="5" fill="none" stroke="currentColor" opacity=".6"/>
+<circle id="ze1" r="7" fill="#f1c232" stroke="#17233f" stroke-width="2"/>
+</svg>
+<div id="zctl"></div>
+<div id="zfb" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="mm" class="panel">
+<h2>Money market practice</h2>
+<p class="sub">Read the event, choose how money demand and money supply shift and what happens to the nominal interest rate, then check.</p>
+<div class="card">
+<p class="meta" id="mmeta"></p>
+<h2 id="mq"></h2>
+<svg viewBox="0 0 380 310" role="img" aria-label="Money market practice graph">
+<line x1="50" y1="270" x2="360" y2="270" stroke="currentColor" opacity=".5"/><line x1="50" y1="20" x2="50" y2="270" stroke="currentColor" opacity=".5"/>
+<text x="205" y="300" text-anchor="middle">Quantity of money</text>
+<text transform="translate(14 150) rotate(-90)" text-anchor="middle">Nominal interest rate</text>
+<line id="md0" stroke="currentColor" opacity=".45" stroke-width="2" stroke-dasharray="5 4"/>
+<line id="ms0" stroke="currentColor" opacity=".45" stroke-width="2" stroke-dasharray="5 4"/>
+<line id="md1" stroke-width="3" style="stroke:var(--a)"/>
+<line id="ms1" stroke-width="3" style="stroke:var(--b)"/>
+<text id="mdl">MD</text><text id="msl">MS</text>
+<circle id="me0" r="5" fill="none" stroke="currentColor" opacity=".6"/>
+<circle id="me1" r="7" fill="#f1c232" stroke="#17233f" stroke-width="2"/>
+</svg>
+<div id="mctl"></div>
+<div id="mfb" aria-live="polite"></div>
+</div>
+</section>
 </main>
 <script>
 const Q=[
@@ -191,7 +262,71 @@ const Q=[
 [6,"If the dollar depreciates, which is most likely?",["Imports become cheaper","U.S. goods become cheaper for foreigners","Net exports fall","Foreign tourists find the U.S. more expensive"],1,"A weaker dollar makes U.S. exports cheaper abroad and imports more expensive, so net exports rise."],
 [6,"A large deficit raises U.S. interest rates. The likely effect on the dollar and net exports is",["Dollar appreciates, net exports fall","Dollar depreciates, net exports rise","Dollar appreciates, net exports rise","Dollar depreciates, net exports fall"],0,"Higher rates attract foreign capital, appreciating the dollar. A stronger dollar reduces net exports."],
 [6,"U.S. demand for Mexican goods rises. In the market for pesos,",["Demand for pesos rises and the peso appreciates","Supply of pesos rises and the peso depreciates","Demand for pesos falls and the peso depreciates","Nothing changes"],0,"To buy Mexican goods, Americans must obtain pesos. Demand for pesos rises, appreciating the peso."],
-[6,"A U.S. firm builds a factory in Germany. The balance of payments records this as",["A negative entry in the financial account (capital outflow)","A current account export","A positive entry in the financial account (capital inflow)","A current account import"],0,"Foreign direct investment abroad is a capital outflow, recorded in the financial account."]
+[6,"A U.S. firm builds a factory in Germany. The balance of payments records this as",["A negative entry in the financial account (capital outflow)","A current account export","A positive entry in the financial account (capital inflow)","A current account import"],0,"Foreign direct investment abroad is a capital outflow, recorded in the financial account."],
+[1,'Opportunity cost is',['The value of the next best alternative given up','The money price paid for a good','The total cost of all alternatives','The cost of producing one more unit'],0,'Every choice means giving up something. The best forgone option is the opportunity cost.'],
+[1,'A point inside the production possibilities curve represents',['Unemployed or underused resources','Full efficiency','An unattainable output level','Economic growth'],0,'Points inside the PPC are attainable but inefficient because resources are idle or misused.'],
+[1,'In one hour, Country X makes 6 shirts or 3 hats. Country Y makes 4 shirts or 4 hats. Which has the comparative advantage in hats?',['Country Y','Country X','Neither','Both'],0,'Opportunity cost of a hat: X gives up 2 shirts, Y gives up 1 shirt. Lower opportunity cost means comparative advantage.'],
+[1,'A bowed-out (concave) PPC shows',['Increasing opportunity costs','Constant opportunity costs','Decreasing opportunity costs','No scarcity'],0,'Resources are not equally suited to both goods, so shifting production raises the opportunity cost.'],
+[1,'Demand for a normal good increases when',['Consumer income rises','The price of the good rises','Input costs fall','Producers expect higher prices'],0,'Higher income increases demand for normal goods and shifts the demand curve right.'],
+[1,'A binding price ceiling, set below equilibrium, causes',['A shortage','A surplus','No change in quantity','Lower demand'],0,'At the lower price, quantity demanded exceeds quantity supplied.'],
+[1,'Demand and supply both increase. Equilibrium quantity',['Increases and the price change is ambiguous','Decreases and price rises','Increases and price rises','Stays the same'],0,'Both shifts raise quantity. The price effect depends on which shift is larger.'],
+[1,'Which shifts the supply of a good to the right?',['An improvement in technology','Higher input prices','A rise in consumer income','A rise in the price of the good itself'],0,'Better technology lowers costs, so firms supply more at every price.'],
+[2,'GDP measures',['The market value of final goods and services produced within a country in a year','All transactions in an economy','Total income of citizens abroad','Government spending only'],0,'GDP counts final output produced domestically in a time period.'],
+[2,'Which is included in U.S. GDP?',['Purchase of a newly built home','Sale of a used car','Purchase of existing stock','Social Security payments'],0,'New construction is current production. The others are resales or transfer payments.'],
+[2,'Nominal GDP rises 6% while the price level rises 4%. Real GDP grows by about',['2%','10%','6%','4%'],0,'Real growth is approximately nominal growth minus inflation.'],
+[2,'A worker stops looking for a job after many failed attempts. This person is',['Not in the labor force','Unemployed','Underemployed','Cyclically employed'],0,'Discouraged workers are not actively searching, so they are outside the labor force.'],
+[2,'Unemployment caused by a decline in aggregate demand is',['Cyclical','Frictional','Structural','Natural'],0,'Cyclical unemployment rises in recessions and is not part of the natural rate.'],
+[2,'The CPI measures',['The price of a fixed basket of consumer goods and services','The price of all goods produced','Wages across the economy','Real GDP per person'],0,'The CPI tracks a fixed market basket to compute inflation.'],
+[2,'Unexpected inflation benefits',['Borrowers with fixed-rate loans','Lenders with fixed-rate loans','People on fixed incomes','Savers holding cash'],0,'Borrowers repay with dollars worth less than when they borrowed.'],
+[2,'Which phase of the business cycle has falling real GDP?',['Contraction','Expansion','Peak','Recovery'],0,'Real GDP falls during a contraction, and a deep one is a recession.'],
+[3,'The aggregate demand curve slopes downward partly because a lower price level',['Raises real wealth and increases consumption','Lowers firm costs','Raises nominal wages','Lowers net exports'],0,'The wealth effect: lower prices raise the purchasing power of savings.'],
+[3,'Which shifts aggregate demand to the right?',['An increase in government spending','An increase in the price level','Higher nominal wages','A fall in consumer confidence'],0,'Government spending is a component of AD. A price level change moves along AD.'],
+[3,'A rise in nominal wages economy-wide shifts',['SRAS left','SRAS right','AD right','LRAS left'],0,'Higher input costs reduce short-run aggregate supply.'],
+[3,'In a recessionary gap,',['Real GDP is below full-employment output','Real GDP is above potential','Unemployment is below the natural rate','Inflation is accelerating'],0,'Output is below potential and unemployment is above the natural rate.'],
+[3,'With a marginal propensity to consume of 0.8, the spending multiplier is',['5','4','8','1.25'],0,'Multiplier = 1 / (1 - MPC) = 1 / 0.2 = 5.'],
+[3,'The government raises spending by $20 billion and the MPC is 0.75. Real GDP can rise by up to',['$80 billion','$60 billion','$26.7 billion','$20 billion'],0,'Multiplier = 1 / 0.25 = 4, so 4 x $20 billion = $80 billion.'],
+[3,'The tax multiplier magnitude when the MPC is 0.8 is',['4','5','0.8','1.25'],0,'Tax multiplier = MPC / (1 - MPC) = 0.8 / 0.2 = 4 (negative for a tax increase).'],
+[3,'Which policy is appropriate for an inflationary gap?',['Cut government spending or raise taxes','Raise government spending','Cut taxes','Increase transfer payments'],0,'Contractionary fiscal policy shifts AD left to close the gap.'],
+[4,'M1 includes',['Currency and checkable deposits','Savings accounts only','Stocks and bonds','Gold reserves'],0,'M1 is the most liquid money: currency, checkable deposits, and similar balances.'],
+[4,'The Fed buys $1 million of bonds from banks and the reserve requirement is 20%. The maximum change in the money supply is',['$5 million','$1 million','$20 million','$0.2 million'],0,'Money multiplier = 1 / 0.2 = 5, so 5 x $1 million = $5 million.'],
+[4,'To fight inflation the Fed should',['Sell government bonds','Buy government bonds','Lower the reserve requirement','Lower the discount rate'],0,'Open market sales reduce bank reserves, shrinking the money supply and raising interest rates.'],
+[4,'Lowering the reserve requirement',['Increases the money supply','Decreases the money supply','Raises interest rates','Has no effect'],0,'Banks can lend more of each deposit, so the money multiplier rises.'],
+[4,'In the money market, a decrease in the money supply',['Raises the nominal interest rate','Lowers the nominal interest rate','Shifts money demand','Leaves rates unchanged'],0,'Less money at a given demand raises the price of holding money, the interest rate.'],
+[4,'A rise in the price level shifts money demand',['Right','Left','It does not shift','Becomes vertical'],0,'People need more money for transactions when prices are higher.'],
+[4,'The federal funds rate is the rate',['Banks charge each other for overnight loans','The Fed charges the public','Banks pay savers','Charged on mortgages'],0,'It is the Fed policy target rate for interbank overnight lending.'],
+[4,'Price tags that let people compare the value of goods show money acting as',['A unit of account','A store of value','A medium of exchange','A reserve asset'],0,'Unit of account means a common measure of value.'],
+[1,'Country A produces more of every good than Country B with the same resources. Country A has',['An absolute advantage in both goods','A comparative advantage in both goods','No gains from trade with B','Lower opportunity costs for every good'],0,'Absolute advantage means producing more. Trade can still help both countries because comparative advantage differs by good.'],
+[1,'Country X gives up 2 shirts per hat. Country Y gives up 1 shirt per hat. A mutually beneficial price for a hat is',['1.5 shirts','0.5 shirts','2.5 shirts','3 shirts'],0,'The trade price must fall between the two opportunity costs, 1 and 2 shirts.'],
+[1,'Demand is elastic when a 10% price increase causes quantity demanded to fall',['By more than 10%','By less than 10%','By exactly 10%','Not at all'],0,'Elastic demand means buyers respond more than proportionally to price.'],
+[1,'Price elasticity of demand is 2. A 5% price increase causes quantity demanded to fall by about',['10%','2.5%','5%','7%'],0,'Percent change in quantity = elasticity x percent change in price = 2 x 5% = 10%.'],
+[1,'When demand is inelastic, a price increase',['Raises total revenue','Lowers total revenue','Leaves total revenue unchanged','Raises quantity demanded'],0,'Quantity falls proportionally less than price rises, so revenue goes up.'],
+[1,'The price of coffee rises and demand for tea increases. Coffee and tea are',['Substitutes','Complements','Inferior goods','Normal goods'],0,'A higher price for one good raises demand for its substitute.'],
+[1,'An excise tax collected from sellers shifts',['The supply curve left','The demand curve left','The demand curve right','The supply curve right'],0,'The tax raises the cost of selling each unit, shifting supply left by the amount of the tax.'],
+[1,'Consumer surplus is',['The difference between what buyers would pay and what they actually pay','The difference between price and cost for sellers','Total spending by consumers','The value of unsold goods'],0,'It is the gain buyers receive from paying less than their maximum willingness to pay.'],
+[2,'The labor force is 200 million and 190 million are employed. The unemployment rate is',['5%','10%','10.5%','4.8%'],0,'Unemployed = 10 million. 10 / 200 = 5%.'],
+[2,'The adult population is 250 million and the labor force is 200 million. The labor force participation rate is',['80%','20%','125%','75%'],0,'Participation rate = labor force / adult population = 200 / 250 = 80%.'],
+[2,'The GDP deflator equals',['(Nominal GDP / real GDP) x 100','(Real GDP / nominal GDP) x 100','Nominal GDP minus real GDP','Real GDP x price level'],0,'The deflator measures the price level of everything produced domestically.'],
+[2,'The CPI rises from 200 to 210. The inflation rate is',['5%','10%','2.1%','21%'],0,'(210 - 200) / 200 = 5%.'],
+[2,'The real interest rate is approximately',['The nominal interest rate minus expected inflation','The nominal rate plus inflation','The federal funds rate','The rate banks pay savers'],0,'Real rate = nominal rate - expected inflation.'],
+[2,'Which is a component of GDP in the expenditure approach?',['Net exports','Transfer payments','Intermediate goods','Used goods'],0,'GDP = C + I + G + net exports.'],
+[2,'Which problem causes the CPI to overstate inflation?',['Substitution bias','Counting only final goods','Using a deflator','Including investment goods'],0,'The CPI basket is fixed, but consumers switch away from goods that become more expensive.'],
+[2,'Structural unemployment is caused by',['A mismatch between worker skills and available jobs','Time spent searching for a job','A decline in aggregate demand','Seasonal changes'],0,'It results from technology or industry changes that leave skills mismatched with job openings.'],
+[3,'Which is a determinant of short-run aggregate supply?',['Input prices','Consumer wealth','Government spending','Interest rates'],0,'Changes in input costs shift SRAS. The others shift AD.'],
+[3,'A rise in the price level causes',['A movement along AD to a lower quantity of real GDP demanded','A rightward shift of AD','A leftward shift of SRAS','A rightward shift of LRAS'],0,'Price level changes move the economy along the AD curve.'],
+[3,'The marginal propensity to save is 0.25. The spending multiplier is',['4','2.5','0.25','5'],0,'MPC = 0.75, so the multiplier is 1 / 0.25 = 4.'],
+[3,'The government cuts taxes by $100 billion and the MPC is 0.8. Real GDP can rise by up to',['$400 billion','$500 billion','$100 billion','$80 billion'],0,'Tax multiplier = 0.8 / 0.2 = 4, so the change is up to $400 billion.'],
+[3,'The government raises spending and taxes by $50 billion each. Real GDP rises by about',['$50 billion','$0','$200 billion','$250 billion'],0,'The balanced budget multiplier is 1, so GDP rises by the amount of the spending increase.'],
+[3,'Automatic stabilizers include',['Progressive income taxes and unemployment benefits','A stimulus bill passed by Congress','An open market purchase by the Fed','A new tariff'],0,'They adjust with the business cycle without new legislation.'],
+[3,'A negative demand shock with sticky wages causes, in the short run,',['A lower price level and lower real GDP','A higher price level and lower real GDP','A higher price level and higher real GDP','A lower price level and higher real GDP'],0,'AD shifts left, moving the economy down along SRAS.'],
+[3,'Which is an example of discretionary fiscal policy?',['Congress passes a stimulus bill','Unemployment benefits rise automatically in a recession','Tax revenue falls in a recession','The Fed raises interest rates'],0,'Discretionary policy requires a deliberate new decision by government.'],
+[4,'A bank has $100,000 in deposits, a 10% reserve requirement, and $15,000 in reserves. Excess reserves are',['$5,000','$10,000','$15,000','$85,000'],0,'Required reserves are $10,000, so excess reserves are $15,000 - $10,000 = $5,000.'],
+[4,'Which is an asset for a bank?',['Loans','Checkable deposits','Customer savings','Owner equity'],0,'Loans are assets because borrowers owe the bank. Deposits are liabilities.'],
+[4,'The loanable funds market differs from the money market because it determines',['The real interest rate through saving and investment','The nominal rate through Fed policy alone','The exchange rate','The inflation rate'],0,'Loanable funds is about saving and borrowing. The money market is about holding money.'],
+[4,'Expansionary monetary policy in the short run',['Lowers interest rates, raises investment, and shifts AD right','Raises interest rates and shifts AD left','Shifts LRAS right','Raises taxes'],0,'A larger money supply lowers rates, which raises interest-sensitive spending.'],
+[4,'$110 received in one year with a 10% interest rate is worth how much today?',['$100','$121','$110','$99'],0,'Present value = 110 / 1.10 = $100.'],
+[4,'Which is the most liquid asset?',['Cash','Stocks','Real estate','Long-term bonds'],0,'Liquidity is how quickly an asset becomes spendable without losing value.'],
+[4,'Which Fed action is contractionary?',['Raising the federal funds rate target','Buying Treasury securities','Lowering the discount rate','Lowering the reserve requirement'],0,'Higher rates reduce borrowing and spending, shifting AD left.'],
+[4,'The Fed buys bonds. In the money market, the nominal interest rate',['Falls because the money supply increases','Rises because demand increases','Rises because supply decreases','Does not change'],0,'More reserves shift money supply right, lowering the interest rate.']
 ];
 const C=[
 [5,"Phillips curve","Shows the short-run inverse tradeoff between inflation and unemployment."],
@@ -209,11 +344,59 @@ const C=[
 [6,"Appreciation","Currency buys more foreign currency. Exports fall, imports rise."],
 [6,"Depreciation","Currency buys less foreign currency. Exports rise, imports fall."],
 [6,"Foreign exchange market","Demand and supply of a currency. Price is the exchange rate."],
-[6,"Net capital outflow","Link between loanable funds and FX. Higher domestic rates lead to less outflow and a stronger currency."]
+[6,"Net capital outflow","Link between loanable funds and FX. Higher domestic rates lead to less outflow and a stronger currency."],
+[1,'Scarcity','Unlimited wants but limited resources, which forces choices.'],
+[1,'Opportunity cost','The value of the next best alternative given up.'],
+[1,'Comparative advantage','Ability to produce at a lower opportunity cost. The basis for trade.'],
+[1,'Production possibilities curve','Shows maximum output combinations. Points inside are inefficient, outside are unattainable.'],
+[1,'Price ceiling','Maximum legal price. A binding ceiling below equilibrium causes a shortage.'],
+[1,'Price floor','Minimum legal price. A binding floor above equilibrium causes a surplus.'],
+[2,'GDP','Market value of final goods and services produced within a country in a year.'],
+[2,'Real vs. nominal GDP','Nominal uses current prices. Real adjusts for price changes.'],
+[2,'Unemployment rate','Unemployed divided by the labor force. Discouraged workers are not counted.'],
+[2,'Types of unemployment','Frictional (job search), structural (skills mismatch), cyclical (weak demand).'],
+[2,'Consumer price index (CPI)','Tracks the cost of a fixed basket of consumer goods. Used to measure inflation.'],
+[2,'Business cycle','Fluctuations in real GDP: expansion, peak, contraction, trough.'],
+[3,'Aggregate demand (AD)','Total spending at each price level: C + I + G + net exports. Slopes downward.'],
+[3,'Short-run aggregate supply (SRAS)','Output firms supply at each price level when input prices are sticky. Slopes upward.'],
+[3,'Spending multiplier','1 / (1 - MPC). A change in spending changes real GDP by more than the initial amount.'],
+[3,'Recessionary gap','Real GDP below full employment. Unemployment above the natural rate.'],
+[3,'Inflationary gap','Real GDP above full employment. Unemployment below the natural rate.'],
+[3,'Fiscal policy','Changes in government spending and taxes to influence the economy.'],
+[4,'Money supply (M1)','Currency plus checkable deposits.'],
+[4,'Money multiplier','1 / reserve requirement. Maximum change in the money supply per change in reserves.'],
+[4,'Open market operations','Fed buys bonds to expand the money supply, sells bonds to shrink it.'],
+[4,'Reserve requirement','Fraction of deposits banks must hold. Lowering it expands the money supply.'],
+[4,'Federal funds rate','Overnight interbank lending rate. The Fed policy target.'],
+[4,'Discount rate','Rate the Fed charges banks for loans. Lowering it encourages borrowing and expands money.'],
+[1,'Absolute advantage','Ability to produce more of a good with the same resources.'],
+[1,'Terms of trade','The price at which two countries trade. Must fall between their opportunity costs.'],
+[1,'Price elasticity of demand','Percent change in quantity demanded divided by percent change in price.'],
+[1,'Consumer surplus','Difference between willingness to pay and the price paid.'],
+[1,'Substitutes and complements','Substitutes: price up for one raises demand for the other. Complements: price up lowers demand for the other.'],
+[1,'Excise tax','Per-unit tax. Shifts supply left, raising price paid and lowering price received.'],
+[2,'Labor force participation rate','Labor force divided by the adult population.'],
+[2,'GDP deflator','(Nominal GDP / real GDP) x 100. A price index for all domestic output.'],
+[2,'Inflation rate','(New price index - old price index) / old price index.'],
+[2,'Real interest rate','Nominal interest rate minus expected inflation.'],
+[2,'Expenditure approach','GDP = C + I + G + net exports.'],
+[2,'Substitution bias','The fixed CPI basket overstates inflation because buyers switch to cheaper goods.'],
+[3,'Marginal propensity to consume (MPC)','Fraction of an extra dollar of income that is spent.'],
+[3,'Tax multiplier','MPC / (1 - MPC), negative for tax increases. Smaller than the spending multiplier.'],
+[3,'Balanced budget multiplier','Equal rise in spending and taxes raises GDP by the amount of the increase. The multiplier is 1.'],
+[3,'Automatic stabilizers','Taxes and transfers that move with the cycle without new legislation.'],
+[3,'Discretionary fiscal policy','Deliberate changes to spending or taxes passed by Congress.'],
+[3,'Full-employment output','Level of real GDP where the economy produces at the natural rate. Shown by LRAS.'],
+[4,'Excess reserves','Reserves a bank holds above the required amount. Available to lend.'],
+[4,'Present value','Future amount divided by (1 + interest rate). Shows the time value of money.'],
+[4,'Liquidity','How quickly an asset can be turned into spendable money without losing value.'],
+[4,'Loanable funds vs. money market','Loanable funds: real rate, saving and investment. Money market: nominal rate, money demand and supply.'],
+[4,'Expansionary monetary policy','Fed buys bonds or lowers rates. Money supply rises and AD shifts right.'],
+[4,'Contractionary monetary policy','Fed sells bonds or raises rates. Money supply falls and AD shifts left.']
 ];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $$("nav button").forEach(b=>b.onclick=()=>{$$("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));$$(".panel").forEach(p=>p.classList.toggle("on",p.id===b.dataset.p))});
-function filt(el,cb,init){let v="all";const L=[["all","Units 5 & 6"],["5","Unit 5"],["6","Unit 6"]];L.forEach(([k,t])=>{const c=document.createElement("button");c.className="chip";c.textContent=t;c.setAttribute("aria-pressed",k==="all");c.onclick=()=>{v=k;[...el.children].forEach(x=>x.setAttribute("aria-pressed",x===c));cb(v)};el.appendChild(c)})}
+function filt(el,cb,init){let v="all";const L=[["all","All units"],["1","Unit 1"],["2","Unit 2"],["3","Unit 3"],["4","Unit 4"],["5","Unit 5"],["6","Unit 6"]];L.forEach(([k,t])=>{const c=document.createElement("button");c.className="chip";c.textContent=t;c.setAttribute("aria-pressed",k==="all");c.onclick=()=>{v=k;[...el.children].forEach(x=>x.setAttribute("aria-pressed",x===c));cb(v)};el.appendChild(c)})}
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 /* quiz */
 let qs=[],qi=0,sc=0;
@@ -347,6 +530,88 @@ ll=true;const g=ls[li],sd=g[1]*15,ss=g[2]*15,q=50+0.5*(sd+ss),p=90-0.8*q+0.8*sd,
 fb.innerHTML=`<div class='exp'><b>${ok?'Correct.':'Not quite.'}</b> ${g[3]} The real interest rate ${rate>0?'rises':'falls'} and the equilibrium quantity of loanable funds ${q>50?'increases':'decreases'}. ${ok?'':'The curves moved to the correct answer. '}Dashed gray lines are the starting curves.</div><p><button class='btn' id='lnext'>${li+1<ls.length?'Next question':'See score'}</button></p>`;
 $('#lnext').onclick=()=>{li++;lshow()};$('#lnext').focus()}
 lstart();
+/* AD-AS practice */
+const AE=[['The government increases spending on highways.',1,0,0,'Government spending is part of AD, so AD shifts right.'],
+['Consumer confidence falls sharply.',-1,0,0,'Households spend less, so AD shifts left.'],
+['Oil prices spike.',0,-1,0,'Higher input costs shift SRAS left. Potential output is unchanged.'],
+['Nominal wages rise across the economy.',0,-1,0,'Higher labor costs shift SRAS left, not LRAS.'],
+['A new technology permanently raises productivity.',0,1,1,'Technology raises potential output, so LRAS shifts right and SRAS shifts right with it.'],
+['Immigration expands the labor force.',0,1,1,'More workers raise potential output. LRAS and SRAS both shift right.'],
+['The central bank lowers interest rates.',1,0,0,'Lower rates raise investment and consumption, shifting AD right.'],
+['Congress raises income taxes.',-1,0,0,'Less disposable income reduces consumption, shifting AD left.'],
+['Foreign economies boom and buy more U.S. exports.',1,0,0,'Higher net exports shift AD right.'],
+['The price of a key input falls sharply.',0,1,0,'Lower costs shift SRAS right.'],
+['A strong dollar reduces U.S. exports.',-1,0,0,'Net exports fall, shifting AD left.'],
+['A natural disaster permanently destroys factories.',0,-1,-1,'Capital falls, so potential output drops. LRAS and SRAS both shift left.']];
+let aset=[],ai=0,asc=0,av={a:null,s:null,l:null},alk=false,cA=0,cS=0,cL=0,atw=0;
+function aLine(id,x){const e=$('#'+id);e.setAttribute('x1',GX(x));e.setAttribute('x2',GX(x));e.setAttribute('y1',20);e.setAttribute('y2',270)}
+gline('ad0',gD,0);gline('as0',gS,0);aLine('al0',50);$('#ae0').setAttribute('cx',GX(50));$('#ae0').setAttribute('cy',GY(50));$('#adl').setAttribute('x',GX(10)+6);$('#adl').setAttribute('y',GY(gD(10,0))-6);$('#asl').setAttribute('x',GX(90)-34);$('#asl').setAttribute('y',GY(gS(90,0))-6);$('#all').setAttribute('x',GX(50)+6);$('#all').setAttribute('y',30);
+function adraw(a,s,l){cA=a;cS=s;cL=l;gline('ad1',gD,a);gline('as1',gS,s);aLine('al1',50+l);const q=50+0.5*(a+s),p=90-0.8*q+0.8*a,e=$('#ae1');e.setAttribute('cx',GX(q));e.setAttribute('cy',GY(p))}
+function aanim(ta,ts,tl){cancelAnimationFrame(atw);const a0=cA,s0=cS,l0=cL,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/300),z=k*(2-k);adraw(a0+(ta-a0)*z,s0+(ts-s0)*z,l0+(tl-l0)*z);if(k<1)atw=requestAnimationFrame(f)};atw=requestAnimationFrame(f)}
+function astart(){aset=shuffle(AE.slice()).slice(0,8);ai=0;asc=0;ashow()}
+function ashow(){alk=false;av={a:null,s:null,l:null};const ctl=$('#actl');ctl.innerHTML='';$('#afb').innerHTML='';cancelAnimationFrame(atw);adraw(0,0,0);
+if(ai>=aset.length){$('#amta').textContent='';$('#aq').textContent='Finished';$('#afb').innerHTML=`<p>You scored <b>${asc} of ${aset.length}</b>.</p>`;const t=document.createElement('button');t.className='btn';t.textContent='Try again';t.onclick=astart;ctl.appendChild(t);return}
+const g=aset[ai];$('#amta').textContent=`Question ${ai+1} of ${aset.length}. Score: ${asc}`;$('#aq').textContent=g[0];
+[['Aggregate demand (AD)','a'],['Short-run aggregate supply (SRAS)','s'],['Long-run aggregate supply (LRAS)','l']].forEach(([lab,k])=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<b style='min-width:14rem'>${lab}</b>`;[['Left',-1],['No shift',0],['Right',1]].forEach(([t,v])=>{const c=document.createElement('button');c.className='chip';c.textContent=t;c.setAttribute('aria-pressed','false');c.onclick=()=>{if(alk)return;av[k]=v;aanim((av.a||0)*15,(av.s||0)*15,(av.l||0)*15);[...r.querySelectorAll('.chip')].forEach(x=>x.setAttribute('aria-pressed',x===c))};r.appendChild(c)});ctl.appendChild(r)});
+const ck=document.createElement('button');ck.className='btn';ck.textContent='Check answer';ck.onclick=acheck;ctl.appendChild(ck)}
+function acheck(){if(alk)return;const fb=$('#afb');if(av.a===null||av.s===null||av.l===null){fb.innerHTML=`<div class='exp'>Choose an option for all three curves first.</div>`;return}
+alk=true;const g=aset[ai],sa=g[1]*15,ss=g[2]*15,sl=g[3]*15,q=50+0.5*(sa+ss),p=90-0.8*q+0.8*sa,ok=av.a===g[1]&&av.s===g[2]&&av.l===g[3];if(ok)asc++;aanim(sa,ss,sl);
+fb.innerHTML=`<div class='exp'><b>${ok?'Correct.':'Not quite.'}</b> ${g[4]} The price level ${p>50?'rises':'falls'} and short-run real GDP ${q>50?'increases':'decreases'}. ${ok?'':'The curves moved to the correct answer. '}Dashed gray lines are the starting curves.</div><p><button class='btn' id='anext'>${ai+1<aset.length?'Next question':'See score'}</button></p>`;
+$('#anext').onclick=()=>{ai++;ashow()};$('#anext').focus()}
+astart();
+/* PPC practice */
+const PE=[['Technology improves in the production of both goods.',1,1,'Better technology raises potential output, shifting the PPC outward. The economy can still be efficient on the new PPC.'],
+['A natural disaster destroys much of the capital stock.',-1,1,'Fewer resources shift the PPC inward. The economy can still be efficient on the smaller PPC.'],
+['Immigration increases the size of the labor force.',1,1,'More labor shifts the PPC outward.'],
+['A recession creates widespread unemployment.',0,0.7,'Idle resources put the economy inside the PPC. The PPC itself has not moved.'],
+['Society chooses to produce more consumer goods and fewer capital goods.',0,1,'This is a movement along the PPC. The trade-off is the opportunity cost.'],
+['Workers gain more education and training.',1,1,'Human capital raises productivity, shifting the PPC outward.'],
+['A war destroys much of the labor force.',-1,1,'Fewer workers shift the PPC inward.'],
+['Firms leave factories idle because of weak demand.',0,0.7,'Underused capital puts the economy inside the PPC.'],
+['A large new deposit of natural resources is discovered.',1,1,'More resources shift the PPC outward.'],
+['The economy recovers and idle workers return to jobs.',0,1,'The economy moves from inside the PPC to a point on it. The PPC does not shift.']];
+let zset=[],zi=0,zsc=0,zv={d:null,p:null},zlk=false,zR=60,zF=1,ztw=0;
+const zpath=R=>{let d='';for(let i=0;i<=24;i++){const t=i/24*Math.PI/2;d+=(i?'L':'M')+GX(R*Math.cos(t)).toFixed(1)+' '+GY(R*Math.sin(t)).toFixed(1)}return d};
+$('#z0').setAttribute('d',zpath(60));$('#ze0').setAttribute('cx',GX(60*0.7071));$('#ze0').setAttribute('cy',GY(60*0.7071));
+function zdraw(R,f){zR=R;zF=f;$('#z1').setAttribute('d',zpath(R));const c=$('#ze1');c.setAttribute('cx',GX(f*R*0.7071));c.setAttribute('cy',GY(f*R*0.7071))}
+function zanim(tR,tF){cancelAnimationFrame(ztw);const r0=zR,f0=zF,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/300),z=k*(2-k);zdraw(r0+(tR-r0)*z,f0+(tF-f0)*z);if(k<1)ztw=requestAnimationFrame(f)};ztw=requestAnimationFrame(f)}
+function zstart(){zset=shuffle(PE.slice()).slice(0,8);zi=0;zsc=0;zshow()}
+function zshow(){zlk=false;zv={d:null,p:null};const ctl=$('#zctl');ctl.innerHTML='';$('#zfb').innerHTML='';cancelAnimationFrame(ztw);zdraw(60,1);
+if(zi>=zset.length){$('#zmeta').textContent='';$('#zq').textContent='Finished';$('#zfb').innerHTML=`<p>You scored <b>${zsc} of ${zset.length}</b>.</p>`;const t=document.createElement('button');t.className='btn';t.textContent='Try again';t.onclick=zstart;ctl.appendChild(t);return}
+const g=zset[zi];$('#zmeta').textContent=`Question ${zi+1} of ${zset.length}. Score: ${zsc}`;$('#zq').textContent=g[0];
+[['The PPC','d',[['Shifts inward',-1],['No shift',0],['Shifts outward',1]]],['The economy is','p',[['On the PPC',1],['Inside the PPC',0.7]]]].forEach(([lab,k,opts])=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<b style='min-width:10rem'>${lab}</b>`;opts.forEach(([t,v])=>{const c=document.createElement('button');c.className='chip';c.textContent=t;c.setAttribute('aria-pressed','false');c.onclick=()=>{if(zlk)return;zv[k]=v;zanim(60*(1+0.25*(zv.d||0)),zv.p===null?1:zv.p);[...r.querySelectorAll('.chip')].forEach(x=>x.setAttribute('aria-pressed',x===c))};r.appendChild(c)});ctl.appendChild(r)});
+const ck=document.createElement('button');ck.className='btn';ck.textContent='Check answer';ck.onclick=zcheck;ctl.appendChild(ck)}
+function zcheck(){if(zlk)return;const fb=$('#zfb');if(zv.d===null||zv.p===null){fb.innerHTML=`<div class='exp'>Choose an option in both rows first.</div>`;return}
+zlk=true;const g=zset[zi],ok=zv.d===g[1]&&zv.p===g[2];if(ok)zsc++;zanim(60*(1+0.25*g[1]),g[2]);
+fb.innerHTML=`<div class='exp'><b>${ok?'Correct.':'Not quite.'}</b> ${g[3]} ${ok?'':'The graph moved to the correct answer. '}Dashed gray shows the starting PPC and point.</div><p><button class='btn' id='znext'>${zi+1<zset.length?'Next question':'See score'}</button></p>`;
+$('#znext').onclick=()=>{zi++;zshow()};$('#znext').focus()}
+zstart();
+/* money market practice */
+const ME=[['The Fed buys government bonds from banks.',0,1,'Open market purchases add reserves, so the money supply shifts right.'],
+['The Fed sells government bonds to banks.',0,-1,'Open market sales remove reserves, so the money supply shifts left.'],
+['The Fed lowers the reserve requirement.',0,1,'Banks can lend more of each deposit, so the money supply shifts right.'],
+['The Fed raises the reserve requirement.',0,-1,'Banks must hold more, so the money supply shifts left.'],
+['The Fed lowers the discount rate.',0,1,'Cheaper borrowing from the Fed adds reserves, so the money supply shifts right.'],
+['The Fed raises the discount rate.',0,-1,'Costlier Fed loans reduce reserves, so the money supply shifts left.'],
+['The price level rises.',1,0,'People need more money to buy the same goods, so money demand shifts right.'],
+['The price level falls.',-1,0,'People need less money for transactions, so money demand shifts left.'],
+['Real GDP rises, so people make more transactions.',1,0,'More transactions raise the demand for money, shifting it right.'],
+['A recession reduces real GDP and spending.',-1,0,'Fewer transactions lower the demand for money, shifting it left.']];
+let mset=[],mi=0,msc=0,mv={d:null,s:null,r:null},mlk=false,mD=0,mS=0,mtw=0;
+gline('md0',gD,0);aLine('ms0',50);$('#me0').setAttribute('cx',GX(50));$('#me0').setAttribute('cy',GY(50));$('#mdl').setAttribute('x',GX(10)+6);$('#mdl').setAttribute('y',GY(gD(10,0))-6);$('#msl').setAttribute('x',GX(50)+6);$('#msl').setAttribute('y',30);
+function mdraw(d,s){mD=d;mS=s;gline('md1',gD,d);aLine('ms1',50+s);const p=50-0.8*s+0.8*d,e=$('#me1');e.setAttribute('cx',GX(50+s));e.setAttribute('cy',GY(p))}
+function manim(td,ts){cancelAnimationFrame(mtw);const d0=mD,s0=mS,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/300),z=k*(2-k);mdraw(d0+(td-d0)*z,s0+(ts-s0)*z);if(k<1)mtw=requestAnimationFrame(f)};mtw=requestAnimationFrame(f)}
+function mstart(){mset=shuffle(ME.slice()).slice(0,8);mi=0;msc=0;mshow()}
+function mshow(){mlk=false;mv={d:null,s:null,r:null};const ctl=$('#mctl');ctl.innerHTML='';$('#mfb').innerHTML='';cancelAnimationFrame(mtw);mdraw(0,0);
+if(mi>=mset.length){$('#mmeta').textContent='';$('#mq').textContent='Finished';$('#mfb').innerHTML=`<p>You scored <b>${msc} of ${mset.length}</b>.</p>`;const t=document.createElement('button');t.className='btn';t.textContent='Try again';t.onclick=mstart;ctl.appendChild(t);return}
+const g=mset[mi],sh=[['Left',-1],['No shift',0],['Right',1]];$('#mmeta').textContent=`Question ${mi+1} of ${mset.length}. Score: ${msc}`;$('#mq').textContent=g[0];
+[['Demand for money','d',sh],['Supply of money','s',sh],['Nominal interest rate','r',[['Falls',-1],['Rises',1]]]].forEach(([lab,k,opts])=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<b style='min-width:12rem'>${lab}</b>`;opts.forEach(([t,v])=>{const c=document.createElement('button');c.className='chip';c.textContent=t;c.setAttribute('aria-pressed','false');c.onclick=()=>{if(mlk)return;mv[k]=v;if(k!=='r')manim((mv.d||0)*15,(mv.s||0)*15);[...r.querySelectorAll('.chip')].forEach(x=>x.setAttribute('aria-pressed',x===c))};r.appendChild(c)});ctl.appendChild(r)});
+const ck=document.createElement('button');ck.className='btn';ck.textContent='Check answer';ck.onclick=mcheck;ctl.appendChild(ck)}
+function mcheck(){if(mlk)return;const fb=$('#mfb');if(mv.d===null||mv.s===null||mv.r===null){fb.innerHTML=`<div class='exp'>Choose an option in all three rows first.</div>`;return}
+mlk=true;const g=mset[mi],sd=g[1]*15,sm=g[2]*15,p=50-0.8*sm+0.8*sd,rate=p>50?1:-1,ok=mv.d===g[1]&&mv.s===g[2]&&mv.r===rate;if(ok)msc++;manim(sd,sm);
+fb.innerHTML=`<div class='exp'><b>${ok?'Correct.':'Not quite.'}</b> ${g[3]} The nominal interest rate ${rate>0?'rises':'falls'}. ${ok?'':'The curves moved to the correct answer. '}Dashed gray lines are the starting curves.</div><p><button class='btn' id='mnext'>${mi+1<mset.length?'Next question':'See score'}</button></p>`;
+$('#mnext').onclick=()=>{mi++;mshow()};$('#mnext').focus()}
+mstart();
 const th=$("#theme"),isDark=()=>{const t=document.documentElement.dataset.theme;return t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches)},lab=()=>th.textContent=isDark()?"Light mode":"Dark mode";
 th.onclick=()=>{document.documentElement.dataset.theme=isDark()?"light":"dark";lab()};lab();
 const LINK="https://claude.ai/artifact/JBVVEnK2AnD9VoNZnPzFp9",sh=$("#share"),shm=$("#shmsg");
