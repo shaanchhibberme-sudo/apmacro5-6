@@ -41,7 +41,7 @@ svg text{fill:var(--ink);font:12px "Avenir Next",system-ui,sans-serif}
 .tools{float:right;margin-top:10px;display:flex;gap:6px}
 button{touch-action:manipulation}
 .chip{min-height:40px}
-@media(max-width:560px){main{padding:14px 12px 40px}h1{font-size:1.6rem}.tools{float:none;margin:0 0 6px}nav button{flex:1;padding:12px 6px;font-size:.92rem}.btn{min-height:44px;flex:1 1 auto}.opt{padding:14px}.chip{min-height:44px}#fc{min-height:150px}}
+@media(max-width:560px){main{padding:14px 12px 40px}h1{font-size:1.6rem}.tools{float:none;margin:0 0 6px}nav button{flex:1;padding:12px 6px;font-size:.92rem}.btn{min-height:44px;flex:1 1 auto}.row>b{flex:1 0 100%;min-width:0!important}.opt{padding:14px}.chip{min-height:44px}#fc{min-height:150px}}
 </style>
 <style>#share{display:none}</style></head>
 <body>
@@ -63,6 +63,7 @@ button{touch-action:manipulation}
 </nav>
 
 <section id="quiz" class="panel on">
+<div class="row" id="qmode"></div>
 <div class="row" id="qfilter"></div>
 <div class="card" id="qbox"></div>
 </section>
@@ -326,7 +327,71 @@ const Q=[
 [4,'$110 received in one year with a 10% interest rate is worth how much today?',['$100','$121','$110','$99'],0,'Present value = 110 / 1.10 = $100.'],
 [4,'Which is the most liquid asset?',['Cash','Stocks','Real estate','Long-term bonds'],0,'Liquidity is how quickly an asset becomes spendable without losing value.'],
 [4,'Which Fed action is contractionary?',['Raising the federal funds rate target','Buying Treasury securities','Lowering the discount rate','Lowering the reserve requirement'],0,'Higher rates reduce borrowing and spending, shifting AD left.'],
-[4,'The Fed buys bonds. In the money market, the nominal interest rate',['Falls because the money supply increases','Rises because demand increases','Rises because supply decreases','Does not change'],0,'More reserves shift money supply right, lowering the interest rate.']
+[4,'The Fed buys bonds. In the money market, the nominal interest rate',['Falls because the money supply increases','Rises because demand increases','Rises because supply decreases','Does not change'],0,'More reserves shift money supply right, lowering the interest rate.'],
+[5,'Deficit borrowing that raises interest rates and reduces private investment is called',['Crowding out','Stagflation','Money neutrality','Deflation'],0,'Government demand for loanable funds raises the real interest rate, crowding out private borrowers.'],
+[5,'Moving along the short-run Phillips curve to a lower unemployment rate is associated with',['Higher inflation','Lower inflation','No change in inflation','A leftward shift of the LRPC'],0,'The SRPC slopes downward, so lower unemployment comes with higher inflation.'],
+[6,'Interest rates in Europe rise relative to the United States. The dollar will',['Depreciate','Appreciate','Not change','Become fixed'],0,'Capital flows toward Europe, so demand for dollars falls and the dollar depreciates.'],
+[6,'A U.S. trade deficit means',['Imports exceed exports','Exports exceed imports','The federal budget is in deficit','The dollar must depreciate'],0,'A trade deficit is imports greater than exports. It is matched by a net capital inflow.'],
+[1,'Scarcity means',['Unlimited wants but limited resources','A shortage of one good','High prices','Low production'],0,'Resources are limited, wants are not.','e'],
+[1,'The law of demand says that as price rises, quantity demanded',['Falls','Rises','Stays constant','Doubles'],0,'Price and quantity demanded move in opposite directions.','e'],
+[1,'A shortage occurs when',['Quantity demanded exceeds quantity supplied','Quantity supplied exceeds quantity demanded','Price equals equilibrium','Demand falls'],0,'Buyers want more than sellers offer.','e'],
+[1,'Which is a factor of production?',['Labor','Money','Profit','Taxes'],0,'The factors are land, labor, capital, and entrepreneurship.','e'],
+[1,'A point on the PPC shows',['Efficient use of resources','Unemployment','An unattainable combination','Rising prices'],0,'Points on the curve use all resources efficiently.','e'],
+[1,'Country A makes 24 cars or 48 trucks. Country B makes 10 cars or 30 trucks. Which is true?',['A has the comparative advantage in cars and B in trucks','A has the comparative advantage in both','B has the comparative advantage in cars','Neither has a comparative advantage'],0,'A gives up 2 trucks per car, B gives up 3. A is cheaper at cars, B at trucks.','h'],
+[1,'Price falls from $10 to $8 and quantity demanded rises from 100 to 140. Midpoint elasticity of demand is about',['1.5','1.4','0.67','2.0'],0,'%change Q = 40/120 = 33.3%. %change P = 2/9 = 22.2%. Ratio = 1.5.','h'],
+[1,'Supply increases and demand decreases. Equilibrium price',['Falls and the quantity change is ambiguous','Rises and quantity rises','Falls and quantity falls','Rises and the quantity change is ambiguous'],0,'Both shifts lower price. Quantity depends on which shift is larger.','h'],
+[1,'A $2 excise tax is placed on a good with perfectly inelastic demand. The price buyers pay rises by',['$2','$1','$0','$4'],0,'With perfectly inelastic demand, buyers bear the whole tax.','h'],
+[1,'A binding price floor above equilibrium causes',['A surplus and a deadweight loss','A shortage','No change in quantity','A lower market price'],0,'Quantity supplied exceeds quantity demanded, and some mutually beneficial trades are lost.','h'],
+[2,'Inflation is',['A sustained rise in the general price level','A fall in prices','Rising unemployment','Falling GDP'],0,'Inflation means prices rise across the economy over time.','e'],
+[2,'GDP stands for',['Gross domestic product','General domestic price','Gross domestic profit','Government debt per person'],0,'Gross domestic product.','e'],
+[2,'Who is counted in the labor force?',['A person actively looking for work','A student not working or looking','A retiree','A parent not looking for work'],0,'The labor force is the employed plus the unemployed who are searching.','e'],
+[2,'A recession is a period of',['Falling real GDP','Rising real GDP','Rising employment','Falling prices only'],0,'Real output declines during a recession.','e'],
+[2,'Real GDP is adjusted for',['Inflation','Population','Taxes','Exports'],0,'Real GDP removes the effect of price changes.','e'],
+[2,'Nominal GDP is $2,200 and the GDP deflator is 110. Real GDP is',['$2,000','$2,420','$2,200','$1,100'],0,'Real GDP = 2,200 / 110 x 100 = $2,000.','h'],
+[2,'Population 300, labor force 180, employed 162. The unemployment and participation rates are',['10% and 60%','10% and 54%','9% and 60%','18% and 60%'],0,'Unemployed = 18, 18/180 = 10%. Participation = 180/300 = 60%.','h'],
+[2,'A lender charges 6% nominal expecting 2% inflation. Actual inflation is 4%. The ex post real rate is',['2%','4%','6%','0%'],0,'Ex post real rate = nominal rate minus actual inflation = 6 - 4 = 2%.','h'],
+[2,'Which is counted in this year GDP?',['The final sale of a newly built house','Lumber sold to the builder','The resale value of an older house','A government pension payment'],0,'Final goods count. Intermediate goods, resales, and transfers do not.','h'],
+[2,'A basket costs $400 in year 1, $440 in year 2, and $418 in year 3. Inflation in year 3 is',['-5%','5%','-10%','4.5%'],0,'(418 - 440) / 440 = -5%, so prices fell (deflation).','h'],
+[3,'Aggregate demand shows',['Total spending at each price level','Total production costs','Only government spending','Only exports'],0,'AD is total planned spending on domestic output at each price level.','e'],
+[3,'Fiscal policy is carried out by',['Congress and the president','The Federal Reserve','Commercial banks','Foreign governments'],0,'Fiscal policy means government spending and taxes.','e'],
+[3,'Expansionary fiscal policy',['Raises spending or cuts taxes','Cuts spending','Raises taxes','Sells bonds'],0,'It increases AD through G or after-tax income.','e'],
+[3,'Full-employment output is shown by',['The LRAS curve','The AD curve','The SRAS curve','The money supply curve'],0,'LRAS is vertical at potential output.','e'],
+[3,'Which is a component of aggregate demand?',['Consumption','Wages','Profits','Prices'],0,'AD = C + I + G + net exports.','e'],
+[3,'MPC is 0.9. To raise real GDP by $300 billion with spending alone, the government should raise spending by',['$30 billion','$270 billion','$300 billion','$3 billion'],0,'Multiplier = 1 / 0.1 = 10, so 300 / 10 = $30 billion.','h'],
+[3,'Real GDP is $900B, full employment is $1,000B, and MPC is 0.75. Spending needed to close the gap is',['$25 billion','$100 billion','$75 billion','$400 billion'],0,'Multiplier = 4, so 100 / 4 = $25 billion.','h'],
+[3,'An economy is in a recessionary gap and the government does nothing. In the long run',['Nominal wages fall, SRAS shifts right, and the price level falls','AD shifts right on its own','LRAS shifts left','Nothing changes'],0,'Weak labor demand lowers wages, so SRAS shifts right.','h'],
+[3,'At full employment, consumer confidence rises. In the short run',['Price level and real GDP both rise','Price level rises and real GDP falls','Price level falls and real GDP rises','Both fall'],0,'AD shifts right along the upward-sloping SRAS.','h'],
+[3,'A positive supply shock moves the economy, in the short run, to',['A lower price level and higher real GDP','A higher price level and lower real GDP','A higher price level and higher real GDP','No change'],0,'SRAS shifts right, moving the economy down along AD.','h'],
+[4,'The Federal Reserve is',['The central bank of the United States','A commercial bank','A tax agency','A stock exchange'],0,'The Fed conducts U.S. monetary policy.','e'],
+[4,'Money is a medium of exchange when it',['Is used to buy goods and services','Stores wealth','Measures value','Earns interest'],0,'It is accepted as payment.','e'],
+[4,'Banks earn profit mainly by',['Lending at higher rates than they pay on deposits','Printing money','Collecting taxes','Selling stocks'],0,'The spread between loan and deposit rates is their profit.','e'],
+[4,'When the Fed lowers interest rates, borrowing usually',['Increases','Decreases','Stops','Stays the same'],0,'Cheaper credit encourages borrowing.','e'],
+[4,'The reserve requirement is',['The share of deposits banks must hold','A tax on banks','A limit on interest rates','A loan from the Fed'],0,'Banks cannot lend out required reserves.','e'],
+[4,'A new $5,000 deposit and a 20% reserve requirement. The bank can lend up to',['$4,000','$1,000','$5,000','$20,000'],0,'Required reserves = $1,000, so $4,000 is excess.','h'],
+[4,'The Fed wants to raise the money supply by $200 million and the reserve requirement is 10%. It should buy bonds worth',['$20 million','$200 million','$2 billion','$10 million'],0,'Multiplier = 10, so 200 / 10 = $20 million.','h'],
+[4,'Which sequence follows a short-run increase in the money supply?',['Interest rate falls, investment rises, AD shifts right, real GDP rises','Interest rate rises, investment falls, AD shifts left','Interest rate falls, AD shifts left','Interest rate rises, AD shifts right'],0,'This is the standard transmission of expansionary monetary policy.','h'],
+[4,'A bond pays $1,050 in one year and the market interest rate is 5%. Its present value is',['$1,000','$1,102.50','$1,050','$950'],0,'Present value = 1,050 / 1.05 = $1,000.','h'],
+[4,'The Fed raises the interest rate paid on reserve balances. Banks will most likely',['Hold more reserves and lend less','Lend more','Lower deposit rates','Cut reserves'],0,'A higher return on reserves reduces the incentive to lend.','h'],
+[5,'Economic growth means',['An increase in potential output over time','A rise in prices','Falling unemployment','A budget surplus'],0,'Growth shifts LRAS right and the PPC outward.','e'],
+[5,'A budget deficit occurs when',['Government spending exceeds tax revenue','Tax revenue exceeds spending','Debt is zero','Exports exceed imports'],0,'The deficit is the yearly gap.','e'],
+[5,'Stagflation combines',['High inflation and high unemployment','Low inflation and low unemployment','Deflation and growth','High growth and a surplus'],0,'It is caused by a negative supply shock.','e'],
+[5,'The natural rate of unemployment includes',['Frictional and structural unemployment','Cyclical unemployment','Only seasonal unemployment','Only discouraged workers'],0,'Cyclical unemployment is excluded.','e'],
+[5,'On a graph, the long-run Phillips curve has what shape?',['Vertical','Horizontal','Upward sloping','Downward sloping'],0,'It sits at the natural rate of unemployment.','e'],
+[5,'The economy is at the natural rate and the central bank expands the money supply. In the long run',['Unemployment returns to the natural rate at a higher price level','Unemployment stays lower permanently','Real GDP stays higher permanently','The LRPC shifts left'],0,'Money is neutral in the long run.','h'],
+[5,'Money grows 8%, velocity falls 2%, and real output grows 3%. Inflation is about',['3%','7%','13%','9%'],0,'%change P = 8 + (-2) - 3 = 3%.','h'],
+[5,'Higher national saving that raises investment can, over time,',['Raise potential output and growth','Lower potential output','Have no effect on output','Raise inflation permanently'],0,'More capital accumulation raises productivity.','h'],
+[5,'The SRPC shifts down while the LRPC does not move. A likely cause is',['A fall in expected inflation','A rise in the natural rate','A rise in input prices','A cut in taxes'],0,'Lower expected inflation shifts the SRPC down.','h'],
+[5,'Which policy mix best raises LRAS?',['Investment tax credits and education funding','Faster money growth','A one-time tax rebate','Price controls'],0,'These raise capital and human capital.','h'],
+[6,'An exchange rate is',['The price of one currency in terms of another','A tax on trade','A loan between nations','A trade quota'],0,'It tells how much foreign currency a dollar buys.','e'],
+[6,'Exports are',['Goods and services sold to other countries','Goods bought from abroad','Taxes on imports','Loans abroad'],0,'Exports bring foreign spending into the economy.','e'],
+[6,'If the dollar appreciates, it',['Buys more foreign currency','Buys less foreign currency','Loses value at home','Stops trading'],0,'Appreciation means the currency is worth more abroad.','e'],
+[6,'Net exports equal',['Exports minus imports','Imports minus exports','Exports plus imports','Exports divided by imports'],0,'Net exports are exports minus imports.','e'],
+[6,'A country that imports more than it exports has a',['Trade deficit','Trade surplus','Budget surplus','Balanced budget'],0,'Imports exceed exports.','e'],
+[6,'The Fed raises U.S. interest rates. Which is most likely?',['The dollar appreciates, net exports fall, and AD falls further','The dollar depreciates and net exports rise','The dollar appreciates and net exports rise','Net exports do not change'],0,'Capital inflows appreciate the dollar, lowering net exports.','h'],
+[6,'A current account deficit is $200 billion and the capital account is zero. The financial account is',['A $200 billion surplus','A $200 billion deficit','Zero','A $400 billion surplus'],0,'The balance of payments sums to zero.','h'],
+[6,'U.S. consumers want more foreign goods while foreign investors want more U.S. assets. The dollar',['Could rise or fall, depending on which shift is larger','Appreciates for sure','Depreciates for sure','Does not change'],0,'Dollar supply and dollar demand both increase.','h'],
+[6,'Which would cause the Mexican peso to depreciate against the dollar?',['Mexican consumers buy more U.S. goods','U.S. tourists visit Mexico more','U.S. firms invest more in Mexico','Mexican interest rates rise'],0,'Buying U.S. goods increases the supply of pesos.','h'],
+[6,'The dollar depreciates. In the short run this',['Shifts AD right and raises the price level','Shifts AD left','Shifts LRAS right','Lowers net exports'],0,'Net exports rise, so AD shifts right.','h']
 ];
 const C=[
 [5,"Phillips curve","Shows the short-run inverse tradeoff between inflation and unemployment."],
@@ -392,7 +457,15 @@ const C=[
 [4,'Liquidity','How quickly an asset can be turned into spendable money without losing value.'],
 [4,'Loanable funds vs. money market','Loanable funds: real rate, saving and investment. Money market: nominal rate, money demand and supply.'],
 [4,'Expansionary monetary policy','Fed buys bonds or lowers rates. Money supply rises and AD shifts right.'],
-[4,'Contractionary monetary policy','Fed sells bonds or raises rates. Money supply falls and AD shifts left.']
+[4,'Contractionary monetary policy','Fed sells bonds or raises rates. Money supply falls and AD shifts left.'],
+[5,'Short-run Phillips curve (SRPC)','Downward sloping. Shows the tradeoff between inflation and unemployment for given expected inflation.'],
+[5,'Long-run Phillips curve (LRPC)','Vertical at the natural rate of unemployment. No long-run tradeoff.'],
+[5,'Neutrality of money','In the long run, money supply changes affect prices but not real output.'],
+[6,'Net exports','Exports minus imports. A component of AD and of the current account.'],
+[6,'Exchange rate','The price of one currency in terms of another.'],
+[6,'Trade deficit','Imports exceed exports. Matched by a net capital inflow.'],
+[6,'Factors that raise demand for a currency','More foreign demand for exports, more foreign investment, or higher domestic interest rates. Demand up means appreciation.'],
+[6,'Interest rates and capital flows','Higher domestic rates attract foreign funds, appreciating the currency and lowering net exports.']
 ];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $$("nav button").forEach(b=>b.onclick=()=>{$$("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));$$(".panel").forEach(p=>p.classList.toggle("on",p.id===b.dataset.p))});
@@ -400,11 +473,13 @@ function filt(el,cb,init){let v="all";const L=[["all","All units"],["1","Unit 1"
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 /* quiz */
 let qs=[],qi=0,sc=0;
-const N=10;function qstart(u){qs=shuffle(Q.filter(q=>u==="all"||q[0]==u)).slice(0,N);qi=0;sc=0;qshow()}
+let curM='all';const N=10;function qstart(u){qs=shuffle(Q.filter(q=>(u==="all"||q[0]==u)&&(curM==='all'||(q[5]||'m')===curM))).slice(0,N);qi=0;sc=0;qshow()}
 function qshow(){const b=$("#qbox");if(qi>=qs.length){b.innerHTML=`<h2>Finished</h2><p>You scored <b>${sc} of ${qs.length}</b>.</p><button class="btn" id="again">Try again</button>`;$("#again").onclick=()=>qstart(curU);return}
-const q=qs[qi];b.innerHTML=`<p class="meta">Question ${qi+1} of ${qs.length} (Unit ${q[0]}). Score: ${sc}</p><h2>${q[1]}</h2>`;
+const q=qs[qi];b.innerHTML=`<p class="meta">Question ${qi+1} of ${qs.length} (Unit ${q[0]}, ${({e:'Easy',m:'Medium',h:'Hard'})[q[5]||'m']}). Score: ${sc}</p><h2>${q[1]}</h2>`;
 q[2].map((t,i)=>[t,i]).sort(()=>Math.random()-.5).forEach(([t,i])=>{const o=document.createElement("button");o.className="opt";o.textContent=t;o.onclick=()=>{$$(".opt").forEach(x=>x.disabled=true);const ok=i===q[3];if(ok)sc++;o.classList.add(ok?"right":"wrong");if(!ok)$$(".opt").find(x=>x.textContent===q[2][q[3]]).classList.add("right");b.insertAdjacentHTML("beforeend",`<div class="exp"><b>${ok?"Correct.":"Not quite."}</b> ${q[4]}</div><p><button class="btn" id="nq">${qi+1<qs.length?"Next question":"See score"}</button></p>`);$("#nq").onclick=()=>{qi++;qshow()};$("#nq").focus()};b.appendChild(o)})}
-let curU="all";filt($("#qfilter"),u=>{curU=u;qstart(u)});qstart("all");
+let curU="all";filt($("#qfilter"),u=>{curU=u;qstart(u)});
+[['all','All levels'],['e','Easy'],['m','Medium'],['h','Hard']].forEach(([k,t])=>{const c=document.createElement('button');c.className='chip';c.textContent=t;c.setAttribute('aria-pressed',String(k==='all'));c.onclick=()=>{curM=k;[...$('#qmode').children].forEach(x=>x.setAttribute('aria-pressed',String(x===c)));qstart(curU)};$('#qmode').appendChild(c)});
+qstart("all");
 /* cards */
 let cs=[...C],ci=0,side=0,cu='all',sto=false;
 let stars=new Set();try{stars=new Set(JSON.parse(localStorage.getItem('apmacro-stars')||'[]'))}catch(e){}
